@@ -38,7 +38,7 @@ Full server-side rendering `output: "server"` in astro.config.mjs). All pages ar
 
 ### Key conventions
 
-- **Path alias**: `@/`* maps to `./src/*` (tsconfig paths).
+- **Path alias**: `@/*` maps to `./src/*` (tsconfig paths).
 
 - **Astro components** for static content/layout; **React components** only for elements that need `useState`, `useReducer`, or direct DOM event handlers (click, input, submit). Use Astro for everything else, including components that only display data passed as props.
 
