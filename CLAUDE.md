@@ -2,7 +2,7 @@
 
 ## Git
 
-**Every product slice from S-03 (`week-generation`) onwards starts on a feature branch.** Before the *first* commit of a new change, run `git branch --show-current`; if it says `master`, branch first. This is not conditional on the size of the change.
+**Every product slice from S-03 (`week-generation`) onwards starts on a feature branch.** Before the _first_ commit of a new change, run `git branch --show-current`; if it says `master`, branch first. This is not conditional on the size of the change.
 
 F-01 and earlier work was committed straight to `master` by design. S-01 and S-02 were not — they landed on `master` against the convention and it went unnoticed until the S-02 implementation review, which is why the rule is written down here rather than left as a habit.
 
@@ -72,8 +72,14 @@ Full server-side rendering `output: "server"` in astro.config.mjs). All pages ar
 
 - Local Supabase: `npx supabase start` (requires Docker)
 
-- Deploy: `npx wrangler deploy` (requires Cloudflare account + `wrangler` auth)
+- Manual deploy: `npx wrangler deploy` (requires Cloudflare account + `wrangler` auth). Rarely needed — see the CI section: `master` deploys itself.
 
 ## CI
 
-See `@.github/workflows/ci.yml`. Requires `SUPABASE_URL` and `SUPABASE_KEY` as repository secrets for the build step.
+**Two independent systems watch this repo, and only one of them is in `.github/`.**
+
+1. **GitHub Actions** — `@.github/workflows/ci.yml`, on push to `master` and on PRs against it. Runs `npm ci`, `astro sync`, `npm run lint`, `npm run build`. Requires `SUPABASE_URL` and `SUPABASE_KEY` as repository secrets for the build step. **Does not deploy.**
+
+2. **Cloudflare Workers Builds** — connected to the repo through the Cloudflare dashboard, not through a file in this repo. It builds and **deploys the `10x-preschool` worker to `production`** when `master` changes, and posts a `Workers Builds: 10x-preschool` check on PRs. There is no YAML for it here; `wrangler.jsonc` only names the worker.
+
+**Merging to `master` ships to production.** Nothing else has to be run, and there is no approval step between the merge and the live worker. Reading `ci.yml` alone gives the opposite impression — it has no deploy step — which is exactly the trap: the deploy lives outside the repo. Treat a `master` merge as a release, not as an integration.
