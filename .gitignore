@@ -36,3 +36,7 @@ blob-report/
 
 # print samples (src/lib/plan-pdf/samples.test.ts)
 print-samples/
+
+# agent tooling (10x skills, hooks, prompts): kept locally, not published
+.claude/
+.agents/
