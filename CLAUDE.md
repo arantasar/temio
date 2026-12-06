@@ -147,3 +147,16 @@ Full server-side rendering `output: "server"` in astro.config.mjs). All pages ar
 **Production is `https://temio.pl`**, served through a Workers Custom Domain (the `temio.pl` zone is in Cloudflare; mail for `kontakt@temio.pl` stays at OVH through DNS-only MX records). `www.temio.pl` redirects to the apex through a Cloudflare Redirect Rule. The old `10x-preschool.janusz-guzowski.workers.dev` host redirects to `temio.pl` in the middleware (`src/lib/canonical-host.ts`), driven by `LEGACY_HOST` / `CANONICAL_ORIGIN` in `wrangler.jsonc` `vars`. Those two are declared `access: "secret"` in `astro.config.mjs` even though they are not secret: Astro inlines `public` server variables at build time, when Workers Builds has no `vars`.
 
 **Merging to `master` ships to production.** Nothing else has to be run, and there is no approval step between the merge and the live worker. Reading `ci.yml` alone gives the opposite impression — it has no deploy step — which is exactly the trap: the deploy lives outside the repo. Treat a `master` merge as a release, not as an integration.
+
+## E2E tests
+
+Playwright specs live in `tests/e2e/`; the full rules are in `tests/e2e/E2E-RULES.md`. Three hold for every spec:
+
+- **Locators:** `getByRole` / `getByLabel` / `getByText` first; `getByTestId`
+  only when accessibility attributes are ambiguous. Never CSS selectors, XPath,
+  or DOM structure.
+- **Never `page.waitForTimeout()`.** Wait for state: `toBeVisible()`,
+  `waitForURL()`, `waitForResponse()`.
+- **Test independence + cleanup.** Each test runs standalone — its own setup,
+  action, assertion, and cleanup; unique ids (timestamp suffix) so parallel runs
+  and re-runs don't collide.
