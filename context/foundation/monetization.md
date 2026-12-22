@@ -30,7 +30,7 @@ się z tą listą rozjeżdżają, **wiąże ta lista**.
 | 6 | Pierwsza funkcja Pro | **Materiały** — teksty piosenek, wierszyków i zagadek do aktywności (Open Roadmap Questions #9) |
 | 7 | Walidacja (2026-10-17) | **Testerzy zamiast bramy zapisów.** Do 5 nauczycielek zaproszonych osobiście: Basic gratis do 31.01.2027 i cena założycielska na zawsze, ustawiane ręcznie. Brama „≥ 10 zapisów kont aktywnych” z PRD v3 zdjęta; konwersja testerów po prezencie to metryka |
 | 8 | Rejestracja (2026-10-17) | **Otwarta dla wszystkich.** Obce osoby idą zwykłą drogą: pierwszy miesiąc pełny, potem Darmowy albo Basic |
-| 9 | Płatności (2026-10-17) | **Pełny Stripe** (Checkout, webhook, Customer Portal), bez wersji „concierge”; Guardrail 3 bez wyjątków. Termin: na produkcji do 2027-01-20 |
+| 9 | Płatności (2026-10-17) | **Pełny Stripe** (Checkout, webhook, Customer Portal), bez wersji „concierge”; Guardrail 3 bez wyjątków. Termin: na produkcji do 2027-02-20 (przesunięty 2026-12-22 z 2027-01-20; start płatności 1.03.2027) |
 | 10 | Poprawka aktywności (2026-10-17) | **Nie zużywa puli dni planu darmowego** — pięć dni to i tak mało, a poprawka nie dodaje dnia. Zostaje pod fair use (sufit wspólny dla wszystkich planów) |
 | 11 | Cena założycielska (2026-10-17) | **119 zł/rok albo 14,99 zł/mies., na zawsze, dopóki subskrypcja trwa bez przerwy** — dotyczy subskrypcji, nie dostępu jednorazowego |
 | 12 | Zwrot (2026-10-17) | **Gwarancja 14 dni bez podawania przyczyny** (PRD v3 FR-039), dla subskrypcji i dostępu jednorazowego |

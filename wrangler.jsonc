@@ -15,6 +15,19 @@
       "id": "b85f34f00ac9467884163d3b58cd20ad",
     },
   ],
+  // Branch previews (`npx wrangler preview` in Workers Builds). Without this
+  // block `@astrojs/cloudflare` adds a `SESSION` binding with no id, and the
+  // preview deploy fails (code 10021). The production namespace is safe to share
+  // only because the app does not use Astro sessions; if it starts to, give
+  // previews their own namespace.
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "SESSION",
+        "id": "b85f34f00ac9467884163d3b58cd20ad",
+      },
+    ],
+  },
   // The contact form's notification to the owner (`src/lib/services/email-binding.ts`).
   // Restricted to one sender; `temio.pl` must be onboarded to Email Sending.
   "send_email": [

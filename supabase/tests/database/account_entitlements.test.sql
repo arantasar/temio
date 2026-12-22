@@ -8,12 +8,12 @@
 --     lack of bypassrls are asserted directly; the real insert through gotrue
 --     is src/lib/account-entitlement.db.test.ts.
 --   * the date - the later of the sign-up day in Warsaw plus one month and
---     2027-01-31, inclusive (S-30): an autumn sign-up and the last day before
---     payments both get 31 january; a sign-up in mid january gets its month;
---     the end of january (no 31st of february); and a sign-up at 23:30 utc on
---     the 31st of december, which is already the 1st of january in Warsaw.
+--     2027-02-28, inclusive (S-30): an autumn sign-up and one in late january
+--     both get 28 february; a sign-up in mid february gets its month; the end
+--     of january (no 31st of february); and a sign-up at 23:30 utc on the 31st
+--     of january, which is already the 1st of february in Warsaw.
 --   * the alignment - the migration's update moves trial rows dated before
---     2027-01-31 to that day and leaves owner rows and later dates alone.
+--     2027-02-28 to that day and leaves owner rows and later dates alone.
 --   * the table - a teacher reads only her own row and writes none; anon reads
 --     nothing; an unknown plan or source is refused; the row goes with the
 --     account.
@@ -24,7 +24,7 @@
 
 begin;
 
-select plan(28);
+select plan(29);
 
 -- ---------------------------------------------------------------------------
 -- 1-4. metadata
@@ -88,11 +88,11 @@ insert into auth.users (instance_id, id, aud, role, email, encrypted_password, e
 values
   ('00000000-0000-0000-0000-000000000000', '11111111-1111-1111-1111-111111111111', 'authenticated', 'authenticated', 'teacher-a@test.local', 'x', now(), timestamptz '2026-10-17 10:00:00+00', now()),
   ('00000000-0000-0000-0000-000000000000', '22222222-2222-2222-2222-222222222222', 'authenticated', 'authenticated', 'teacher-b@test.local', 'x', now(), now(), now()),
-  ('00000000-0000-0000-0000-000000000000', '33333333-3333-3333-3333-333333333333', 'authenticated', 'authenticated', 'teacher-c@test.local', 'x', now(), timestamptz '2027-01-31 10:00:00+00', now()),
+  ('00000000-0000-0000-0000-000000000000', '33333333-3333-3333-3333-333333333333', 'authenticated', 'authenticated', 'teacher-c@test.local', 'x', now(), timestamptz '2029-01-31 10:00:00+00', now()),
   ('00000000-0000-0000-0000-000000000000', '44444444-4444-4444-4444-444444444444', 'authenticated', 'authenticated', 'teacher-d@test.local', 'x', now(), timestamptz '2028-01-31 10:00:00+00', now()),
-  ('00000000-0000-0000-0000-000000000000', '55555555-5555-5555-5555-555555555555', 'authenticated', 'authenticated', 'teacher-e@test.local', 'x', now(), timestamptz '2026-12-31 23:30:00+00', now()),
-  ('00000000-0000-0000-0000-000000000000', '66666666-6666-6666-6666-666666666666', 'authenticated', 'authenticated', 'teacher-f@test.local', 'x', now(), timestamptz '2026-12-31 10:00:00+00', now()),
-  ('00000000-0000-0000-0000-000000000000', '77777777-7777-7777-7777-777777777777', 'authenticated', 'authenticated', 'teacher-g@test.local', 'x', now(), timestamptz '2027-01-15 10:00:00+00', now());
+  ('00000000-0000-0000-0000-000000000000', '55555555-5555-5555-5555-555555555555', 'authenticated', 'authenticated', 'teacher-e@test.local', 'x', now(), timestamptz '2027-01-31 23:30:00+00', now()),
+  ('00000000-0000-0000-0000-000000000000', '66666666-6666-6666-6666-666666666666', 'authenticated', 'authenticated', 'teacher-f@test.local', 'x', now(), timestamptz '2027-01-27 10:00:00+00', now()),
+  ('00000000-0000-0000-0000-000000000000', '77777777-7777-7777-7777-777777777777', 'authenticated', 'authenticated', 'teacher-g@test.local', 'x', now(), timestamptz '2027-02-15 10:00:00+00', now());
 
 -- counted as the owner, so rls cannot hide a missing row.
 
@@ -114,33 +114,33 @@ select is(
 
 select is(
   (select access_until from public.account_entitlements where user_id = '11111111-1111-1111-1111-111111111111'),
-  date '2027-01-31',
-  'signed up on 17 october, before payments: access until 31 january 2027'
+  date '2027-02-28',
+  'signed up on 17 october, before payments: access until 28 february 2027'
 );
 
 select is(
   (select access_until from public.account_entitlements where user_id = '66666666-6666-6666-6666-666666666666'),
-  date '2027-01-31',
-  'signed up on 31 december 2026, the last day before payments: access until 31 january 2027'
+  date '2027-02-28',
+  'signed up on 27 january 2027, a month short of the constant: access until 28 february 2027'
 );
 
 select is(
   (select access_until from public.account_entitlements where user_id = '77777777-7777-7777-7777-777777777777'),
-  date '2027-02-15',
-  'signed up on 15 january 2027: the constant no longer applies, access until 15 february'
+  date '2027-03-15',
+  'signed up on 15 february 2027: the constant no longer applies, access until 15 march'
 );
 
 select is(
   (select array_agg(access_until order by user_id) from public.account_entitlements
     where user_id in ('33333333-3333-3333-3333-333333333333', '44444444-4444-4444-4444-444444444444')),
-  array[date '2027-02-28', date '2028-02-29'],
+  array[date '2029-02-28', date '2028-02-29'],
   'signed up on 31 january: access until the last day of february, in a common and a leap year'
 );
 
 select is(
   (select access_until from public.account_entitlements where user_id = '55555555-5555-5555-5555-555555555555'),
-  date '2027-02-01',
-  'signed up at 23:30 utc on 31 december - 1 january in Warsaw: access until 1 february'
+  date '2027-03-01',
+  'signed up at 23:30 utc on 31 january - 1 february in Warsaw: access until 1 march'
 );
 
 -- ---------------------------------------------------------------------------
@@ -183,7 +183,7 @@ reset role;
 
 select results_eq(
   $$select access_until, source from public.account_entitlements where user_id = '11111111-1111-1111-1111-111111111111'$$,
-  $$values (date '2027-01-31', 'trial'::text)$$,
+  $$values (date '2027-02-28', 'trial'::text)$$,
   'teacher a''s row is unchanged after the refused writes'
 );
 
@@ -236,27 +236,36 @@ select ok(
 );
 
 -- ---------------------------------------------------------------------------
--- 24-26. the alignment (the migration's update, run again as the same statement)
+-- 24-27. the alignment (the migration's update, run again as the same statement)
 -- ---------------------------------------------------------------------------
 
--- three rows as they may stand on production before the migration: a trial
--- with its old month, an owner row, and a trial already past the constant.
+-- four rows as they may stand on production before the migration: a trial
+-- with its old month, a trial on the previous constant, an owner row, and a
+-- trial already past the constant.
 
 update public.account_entitlements set access_until = date '2026-11-17', source = 'trial'
   where user_id = '33333333-3333-3333-3333-333333333333';
+update public.account_entitlements set access_until = date '2027-01-31', source = 'trial'
+  where user_id = '66666666-6666-6666-6666-666666666666';
 update public.account_entitlements set access_until = date '2099-12-31', source = 'owner'
   where user_id = '44444444-4444-4444-4444-444444444444';
-update public.account_entitlements set access_until = date '2027-02-15', source = 'trial'
+update public.account_entitlements set access_until = date '2027-03-15', source = 'trial'
   where user_id = '77777777-7777-7777-7777-777777777777';
 
 update public.account_entitlements
-  set access_until = date '2027-01-31'
-  where source = 'trial' and access_until < date '2027-01-31';
+  set access_until = date '2027-02-28'
+  where source = 'trial' and access_until < date '2027-02-28';
 
 select is(
   (select access_until from public.account_entitlements where user_id = '33333333-3333-3333-3333-333333333333'),
-  date '2027-01-31',
-  'alignment: a trial row dated 17 november moves to 31 january 2027'
+  date '2027-02-28',
+  'alignment: a trial row dated 17 november moves to 28 february 2027'
+);
+
+select is(
+  (select access_until from public.account_entitlements where user_id = '66666666-6666-6666-6666-666666666666'),
+  date '2027-02-28',
+  'alignment: a trial row on the previous constant, 31 january, moves to 28 february 2027'
 );
 
 select results_eq(
@@ -267,12 +276,12 @@ select results_eq(
 
 select is(
   (select access_until from public.account_entitlements where user_id = '77777777-7777-7777-7777-777777777777'),
-  date '2027-02-15',
-  'alignment: a trial row dated after 31 january 2027 is not moved back'
+  date '2027-03-15',
+  'alignment: a trial row dated after 28 february 2027 is not moved back'
 );
 
 -- ---------------------------------------------------------------------------
--- 27-28. the row goes with the account
+-- 28-29. the row goes with the account
 -- ---------------------------------------------------------------------------
 
 delete from auth.users where id = '11111111-1111-1111-1111-111111111111';

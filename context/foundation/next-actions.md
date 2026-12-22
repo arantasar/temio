@@ -4,6 +4,14 @@
 > odhaczaj kroki i dopisuj nowe zgłoszenia. Decyzje produktowe mieszkają w
 > `roadmap.md` — tutaj jest **kolejność i to, co uruchomić**, nie druga kopia tamtych decyzji.
 
+## Stan (2026-12-22)
+
+- **Start płatności przesunięty o miesiąc (2026-12-22, Janusz):** konta sprzed płatności mają pełny
+  dostęp do **28.02.2027**, płatności ruszają **1.03.2027**, a na produkcji mają być do
+  **2027-02-20**. Daty 31.01, 1.02 i 2027-01-20 w starszych wpisach poniżej to historia.
+- Z `M-03` zostały `S-25`, `S-26` i `S-27`. Blokują je Krok 9 (e2e w CI — gałąź
+  `feat/testing-ci-gates-e2e`, przed Fazą 5) i Krok 11 (formalności).
+
 ## Stan (2026-10-17)
 
 - **Monetyzacja przestawiona 2026-10-17** (`monetization.md` §Decyzje #7–#12, PRD v3 i roadmapa
@@ -76,12 +84,12 @@ tabela, nie numer**.
 | Kolejność | Krok | Co | Rodzaj |
 | --- | --- | --- | --- |
 | 1 | ✅ **Krok 10** | Design z Claude Design na istniejących ekranach — zamknięty 2026-09-30 | zmiana (bez PRD) |
-| równolegle | **Krok 11** | Sprawy formalne (JDG, Stripe, księgowa, przegląd regulaminu) — **ścieżka krytyczna terminu 2027-01-20** | poza kodem |
+| równolegle | **Krok 11** | Sprawy formalne (JDG, Stripe, księgowa, przegląd regulaminu) — **ścieżka krytyczna terminu 2027-02-20** | poza kodem |
 | 2 | ✅ Krok 6 | Faza 3 test-planu (ochrona zapisu i własności) — zaimplementowana 2026-09-30, PR #39 | test-plan |
 | 3 | ✅ Krok 12 | PRD v3 i roadmapa kamienia `M-03` „Gotowi do sprzedaży" — zamknięty 2026-10-01 | shape → prd → roadmap |
 | 4 | **Krok 13** | Slice'y `M-03` bez pieniędzy: ~~reset hasła~~ ✅, ~~FAQ i kontakt~~ ✅, ~~zmiana hasła~~ ✅, ~~usunięcie konta~~ ✅, strony prawne (blokada zewnętrzna), limity (blokada zewnętrzna) | slice'y |
 | 5 | Krok 9 | Faza 4 test-planu: e2e w CI **przed** pierwszym slice'em płatności | test-plan |
-| 6 | **Krok 14** | Slice'y `M-03` z pieniędzmi (`S-23`…`S-27`, bez warunku od 2026-10-17): stan planu, Stripe, cennik, plan darmowy; ~~odwieszenie bramki~~ ✅ 2026-10-03 (`F-02`); **termin 2027-01-20** | slice'y + wydanie |
+| 6 | **Krok 14** | Slice'y `M-03` z pieniędzmi (`S-23`…`S-27`, bez warunku od 2026-10-17): stan planu, Stripe, cennik, plan darmowy; ~~odwieszenie bramki~~ ✅ 2026-10-03 (`F-02`); **termin 2027-02-20** | slice'y + wydanie |
 | 7 | **Krok 15** | Kamień `M-04` „Lepsza treść": kalendarz świąt, rodzaje aktywności, materiały → start Pro | shape → prd → roadmap |
 
 Dlaczego tak:
@@ -429,7 +437,7 @@ Wynik rozmów i danych zapisz przed Krokiem 12 — to wejście do `/10x-shape`, 
 a dane z produkcji o generowaniach nie istnieją (regeneracja nadpisuje wiersz) — zbierze je licznik
 `S-21`. Zostają **formalności**, i to one są teraz ścieżką krytyczną: JDG, konto Stripe z BLIK-iem
 i Przelewy24, narzędzie do faktur, księgowa, przegląd regulaminu przez prawnika (z gwarancją zwrotu
-14 dni). Muszą być gotowe tak, żeby `S-25`/`S-26` wyszły do **2027-01-20**.
+14 dni). Muszą być gotowe tak, żeby `S-25`/`S-26` wyszły do **2027-02-20** (przesunięte 2026-12-22).
 
 ### ✅ Krok 12 — PRD v3 i otwarcie `M-03` „Gotowi do sprzedaży" — ZROBIONE 2026-10-01
 
@@ -496,11 +504,11 @@ które mają osobny sufit, ale nie zużywają dni), model danych gotowy na pulę
 bramka bezpieczeństwa odwieszona i przepuszczona na żywo (✅ 2026-10-03, `F-02`). ~~Wynik bramy
 zapisów~~ — zdjęty 2026-10-17.
 
-**Termin: 2027-01-20** — testerzy kończą prezent 31.01.2027 i muszą móc zapłacić w oknie
-planowania lutego. Kolejność z roadmapy: `S-23` (stan planu, okres próbny; od razu po `S-21`, bez
+**Termin: 2027-02-20** (przesunięty 2026-12-22) — dostęp kont sprzed płatności kończy się
+28.02.2027, a nauczycielki muszą móc zapłacić w oknie planowania marca. Kolejność z roadmapy: `S-23` (stan planu, okres próbny; od razu po `S-21`, bez
 Kroku 9) → `S-22` (cennik) → `S-24` (uprzedzenie i prezent, także zapis daty testerów) → `S-25`
 (subskrypcja ze zwrotem — gwiazda przewodnia) / `S-26` (dostęp jednorazowy) → `S-27` (plan
-darmowy — przed 31.01.2027).
+darmowy — przed 28.02.2027).
 
 Kolejność techniczna płatności: Stripe w trybie testowym, webhook, uprawnienia → cennik i paywall.
 **Klucze produkcyjne Stripe'a dopiero po** przejściu całej ścieżki zakupu i rezygnacji w trybie
