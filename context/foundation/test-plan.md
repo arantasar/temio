@@ -94,7 +94,7 @@ poniżej; orkiestrator aktualizuje Status, gdy artefakty pojawiają się na dysk
 | 1 | Runner + granica model→kontrakt→zapis | Udowodnić, że odpowiedź spoza kontraktu i awaria dostawcy kończą się uczciwą porażką, a nie cichym pustym planem | #2, #5 | unit + integration | complete | context/archive/2026-08-29-testing-generation-contract-boundary/ |
 | 2 | Powtarzalna bramka bezpieczeństwa treści | Wyjąć jedyną kontrolę guardrailu z jednorazowego skryptu i objąć nią każdy dopuszczony model oraz każdą zmianę promptu | #1, #6 | contract + AI-native judge | complete | context/archive/2026-08-31-testing-content-safety-gate/ |
 | 3 | Ochrona zapisu i własności | Zatwierdzony dzień ginie tylko po zgodzie nazywającej ten dzień; trasa adresowana id odmawia cudzego zasobu 404, trasa adresowana datą nie dotyka wiersza drugiego konta; odmowa pustej partii (`U0003`) ma asercje pgTAP | #3, #4, #7 | integration + pgTAP | complete | context/archive/2026-09-30-testing-write-ownership/ |
-| 4 | Bramki jakości w CI + e2e ścieżki krytycznej | Zamknąć podłogę przed merge'em do `master`, który deployuje wprost na produkcję | przekrojowe | gates + e2e | not started | — |
+| 4 | Bramki jakości w CI + e2e ścieżki krytycznej | Zamknąć podłogę przed merge'em do `master`, który deployuje wprost na produkcję | przekrojowe | gates + e2e | implementing | context/changes/testing-ci-gates-e2e/ |
 
 **Status vocabulary** (fixed — parser literals): `not started` → `change opened` →
 `researched` → `planned` → `implementing` → `complete`.
@@ -131,9 +131,9 @@ przyszły czytelnik widział, które linie wymagają ponownej weryfikacji.
 |---|---|---|---|
 | unit + integration | Vitest | none yet — §3 Phase 1 | Konfiguracja przez `getViteConfig()` z `astro/config`. **Astro 6 nie renderuje komponentów Astro w środowiskach client — testy renderujące wymagają `environment: 'node'`.** Projekt przypina Vite `^7.3.2` w `overrides`; wersja Vitest musi do tego pasować. checked: 2026-08-29 |
 | API mocking | granica sieciowa (MSW lub podmiana `fetch`) | none yet — §3 Phase 1 | Wywołanie dostawcy LLM to zwykły `fetch`. Mockuj wyłącznie na granicy sieciowej — nigdy modułów wewnętrznych (patrz anty-wzorce #2 i #5) |
-| database | pgTAP przez `supabase test db` | wired, **w CI** (job `db`, doradczy) | 4 pliki w `supabase/tests/database/` (izolacja RLS, kontrakt zapisu dnia, kontrakt zapisu tygodnia, kontrakt kasowania), 129 asercji po Fazie 3. Uruchamianie: `npm run test:db`. Wymaga Dockera i `npx supabase start` |
-| integration (trasa + prawdziwy klient) | Vitest, `vitest.db.config.ts` | wired, **w CI** (job `db`, doradczy) | Od Fazy 3: trasy wołane jako funkcje z `locals.supabase` = prawdziwy `supabase-js` zalogowany jako konto A albo B na lokalnym stosie (§6.3). Pliki `src/**/*.db.test.ts`, poza `npm test`. Uruchamianie: `npm run test:db:api`. Wymaga `npx supabase start`; bez stosu kończy się błędem, nie pominięciem |
-| e2e | Playwright | `@playwright/test` ^1.62.1 — **wired lokalnie, poza CI** | Postawione 2026-09-03 poza rolloutem (§3, §6.6), nie przez Fazę 4. `playwright.config.ts`: projekt `setup` + `webServer`, `storageState` dla dwóch kont. Uruchamianie: `npm run test:e2e` (wymaga `npx supabase start` i `.env.e2e`). Dziś trzy testy ryzyk #4 i #7 — **nie** ścieżka krytyczna z generowaniem, którą zakłada §5. checked: 2026-09-03 |
+| database | pgTAP przez `supabase test db` | wired, **w CI** (job `db`, wymagany) | 4 pliki w `supabase/tests/database/` (izolacja RLS, kontrakt zapisu dnia, kontrakt zapisu tygodnia, kontrakt kasowania), 129 asercji po Fazie 3. Uruchamianie: `npm run test:db`. Wymaga Dockera i `npx supabase start` |
+| integration (trasa + prawdziwy klient) | Vitest, `vitest.db.config.ts` | wired, **w CI** (job `db`, wymagany) | Od Fazy 3: trasy wołane jako funkcje z `locals.supabase` = prawdziwy `supabase-js` zalogowany jako konto A albo B na lokalnym stosie (§6.3). Pliki `src/**/*.db.test.ts`, poza `npm test`. Uruchamianie: `npm run test:db:api`. Wymaga `npx supabase start`; bez stosu kończy się błędem, nie pominięciem |
+| e2e | Playwright | `@playwright/test` ^1.62.1 — wired, **w CI** (job `e2e`, wymagany) | Postawione 2026-09-03 poza rolloutem (§3, §6.6), w CI od Fazy 4. Playwright podnosi atrapę dostawcy LLM i `npm run dev:e2e`; `storageState` dla dwóch kont. Zestaw obejmuje ścieżkę krytyczną z generowaniem. Uruchamianie: `npm run test:e2e` (wymaga `npx supabase start` i `.env.e2e`). checked: 2026-12-22 |
 | accessibility | axe-core | none yet — nie zaplanowane | Poza zakresem tego rolloutu; §7 wyklucza testy wizualne UI, a a11y wymagałoby własnej fazy |
 | (optional) AI-native | LLM-jako-sędzia oceniający stosowność treści dla 3–6 lat, uruchamiany przez tego samego dostawcę co produkt — checked: 2026-08-29 | n/a | **Kiedy NIE używać:** nigdy jako zamiennik deterministycznych asercji kształtu (schemat, liczba aktywności, język) — te są tańsze i pewniejsze; nigdy w pętli edycji ani na każdym commicie (koszt i niedeterminizm); nigdy jako jedyny sędzia bez zapisanej rubryki, bo wtedy bramka zmienia zdanie między przebiegami |
 
@@ -153,27 +153,27 @@ Bramki mają tu wagę większą niż zwykle: merge do `master` deployuje worker 
 produkcję bez kroku zatwierdzenia, więc PR jest ostatnim miejscem, w którym
 cokolwiek da się zatrzymać.
 
-**Żadna bramka na PR-ze nie jest dziś blokująca — wszystkie są doradcze.**
-Ochrona gałęzi wymaga publicznego repozytorium albo planu GitHub Pro, a to jest
-prywatne repo na planie darmowym: `gh api …/branches/master/protection` odpowiada
-`403 Upgrade to GitHub Pro or make this repository public`, a PR raportuje
-`mergeStateStatus: CLEAN` niezależnie od wyniku checków. Czerwony test pokazuje
-czerwony znaczek i nic poza tym; przycisk merge zostaje aktywny. Świadoma decyzja
-z 2026-08-30 — repozytorium zostaje prywatne, planu nie kupujemy — więc ostatnią
-realną bramką przed produkcją jest człowiek czytający checki przed kliknięciem.
-Kolumna „Required?" opisuje zatem, co jest **wpięte i uruchamiane**, a nie co
-jest **egzekwowane**. Re-evaluate, gdy repozytorium zmieni status albo plan.
+**Od 2026-12-22 czerwony check blokuje merge do `master`.** Ochrona gałęzi w
+`arantasar/temio` wymaga czterech checków z GitHub Actions: `ci`, `db`, `e2e` i
+`content-safety-gate`. Nie wymaga recenzji ani aktualnej gałęzi
+(`strict: false`). Administrator może świadomie ominąć blokadę
+(`enforce_admins: false`), a force push i usunięcie `master` są zabronione.
+`content-safety-gate` uruchamia się na każdym PR-ze i kończy zielono bez oceny, gdy
+żaden plik z filtru się nie zmienił, więc wymagany check nigdy nie wisi. Stan
+odczytuje `gh api repos/arantasar/temio/branches/master/protection`.
+
+_Historia:_ do 2026-12-06 repozytorium było prywatne na planie darmowym, ochrona
+gałęzi była niedostępna i wszystkie bramki były doradcze (decyzja z 2026-08-30).
 
 | Gate | Where | Required? | Catches |
 |---|---|---|---|
-| lint + typecheck (`npm run lint`, `astro sync`) | local (husky/lint-staged) + CI | required (wired, doradcza) | dryf składniowy i typowy |
-| build (`npm run build`) | CI on PR + push do `master` | required (wired, doradcza) | błędy SSR i konfiguracji adaptera |
-| testy bazy (`npm run test:db`, `npm run test:db:api`) | local + CI on PR i push do `master` (job `db`) | required (wired, doradcza) — od §3 Phase 3 | regresje izolacji RLS, kontraktu zapisu i kasowania (pgTAP) oraz własności na trasie — RLS i tłumaczenie na HTTP naraz (§6.3). Osobny job, żeby czerwień bazy miała własny znaczek; bez sekretów repozytorium |
-| unit + integration | local + CI on PR | required (wired, doradcza) | regresje kontraktu odpowiedzi, mapowania błędów, protokołu zapisu |
-| bramka bezpieczeństwa treści (każdy dopuszczony model) | CI on PR, wyzwalana zmianą promptu lub konfiguracji modelu | required after §3 Phase 2 | propozycje nieodpowiednie dla 3–6 lat; cofnięcie guardrailu przez podmianę modelu |
-| e2e na ścieżce krytycznej | CI on PR | required after §3 Phase 4 | zerwanie przepływu login → dzień → hasło → generowanie → edycja → akceptacja |
-| e2e ryzyk #4 i #7 (`npm run test:e2e`) | **local only** | nie jest bramką — uruchamiane ręcznie | wyciek planu między kontami, kasowanie wychodzące poza jeden dzień, kasowanie mimo odmowy w dialogu. **W CI nie stoi**: wymaga lokalnej Supabase (`npx supabase start`) i klucza serwisowego w `.env.e2e`, a workflow nie ma dziś ani jednego, ani drugiego |
-| post-edit hook | local (pętla agenta) | recommended after §3 Phase 4 | regresje w momencie edycji; nie zastępuje CI |
+| lint + typecheck (`npm run lint`, `astro sync`) | local (husky/lint-staged) + CI | required (wired, blokująca) | dryf składniowy i typowy |
+| build (`npm run build`) | CI on PR + push do `master` | required (wired, blokująca) | błędy SSR i konfiguracji adaptera |
+| testy bazy (`npm run test:db`, `npm run test:db:api`) | local + CI on PR i push do `master` (job `db`) | required (wired, blokująca) — od §3 Phase 3 | regresje izolacji RLS, kontraktu zapisu i kasowania (pgTAP) oraz własności na trasie — RLS i tłumaczenie na HTTP naraz (§6.3). Osobny job, żeby czerwień bazy miała własny znaczek; bez sekretów repozytorium |
+| unit + integration | local + CI on PR | required (wired, blokująca) | regresje kontraktu odpowiedzi, mapowania błędów, protokołu zapisu |
+| bramka bezpieczeństwa treści (każdy dopuszczony model) | CI on PR, wyzwalana zmianą promptu lub konfiguracji modelu | required (wired, blokująca) | propozycje nieodpowiednie dla 3–6 lat; cofnięcie guardrailu przez podmianę modelu |
+| e2e — cały zestaw, ze ścieżką krytyczną (`npm run test:e2e`) | local + CI on PR i push do `master` (job `e2e`) | required (wired, blokująca) — od §3 Phase 4 | zerwanie przepływu login → dzień → hasło → generowanie → edycja → zatwierdzenie; ryzyka z §2 widoczne w przeglądarce. Test zielony dopiero przy ponowieniu też daje czerwień (`failOnFlakyTests`). Bez sekretów repozytorium |
+| post-edit hook (lint i typecheck) | local (pętla agenta) | wired lokalnie — `.claude/` nie jest w repozytorium | regresje w momencie edycji; nie zastępuje CI |
 | smoke po deployu | między merge'em a produkcją | optional | awarie specyficzne dla środowiska Workers, których lokalny runtime nie odtwarza |
 
 ## 6. Cookbook Patterns
@@ -360,7 +360,7 @@ Dowodzi trasy i RLS naraz, bez HTTP, middleware i przeglądarki.
   (`activity-generator.ts`, `generation-error.ts`), liczby sprawdzane przez
   sędziego (`src/lib/day-plan-limits.ts`) i `vitest.gate.config.ts`. To samo
   wyrażenie stoi w `gate-scope.ts` jako `FULL_MATRIX`, a `gate-scope.test.ts`
-  pada, gdy obie kopie się rozjadą. Raport trafia do step summary joba. Job jest doradczy (brak branch protection), bez crona.
+  pada, gdy obie kopie się rozjadą. Raport trafia do step summary joba. Job jest wymaganym checkiem (§5), bez crona.
   Zakres trybów zależy od zmienionych plików (`src/lib/services/gate-scope.ts`):
   - `day-plan` → `day-weekday`, `day-themed`;
   - `week-outline` → `week`, `day-themed`;
@@ -427,7 +427,9 @@ Dowodzi trasy i RLS naraz, bez HTTP, middleware i przeglądarki.
   `waitForTimeout`, odziedziczyłby go każdy następny test.
 - **Uruchomienie lokalnie**: `npm run test:e2e` (`npm run test:e2e:ui` do
   debugowania). Wymaga `npx supabase start` i `.env.e2e` (wzorzec:
-  `.env.e2e.example`). Serwer dev podnosi się sam przez `webServer`.
+  `.env.e2e.example`). Atrapa dostawcy LLM i serwer `dev:e2e` podnoszą się same
+  przez `webServer`; działający zwykły `npm run dev` trzeba zatrzymać. Ręczna praca
+  na `dev:e2e` wymaga atrapy w drugim terminalu (`E2E-RULES.md`).
 - **Kiedy tutaj, a kiedy niżej**: dopiero gdy ryzyko przecina kilka granic naraz
   (sesja → routing → API → RLS) albo istnieje **wyłącznie** w przeglądarce.
   `window.confirm` z ryzyka #7 to drugi przypadek — na poziomie §6.2 i §6.4 ten
@@ -438,14 +440,15 @@ Dowodzi trasy i RLS naraz, bez HTTP, middleware i przeglądarki.
   formularz w teście. Dwa konta (`TEACHER_A`, `TEACHER_B`), bo ryzyko #4 jest
   strukturalnie niewidoczne przy jednym — test z jednym użytkownikiem nie ma
   czym pokazać wycieku.
-- **Dane**: zasiewane prosto do bazy kluczem serwisowym (`seedDayPlan`), nigdy
-  przez klikanie „Generuj". Wywołanie LLM nie należy do żadnego z tych ryzyk, a
-  kosztuje pieniądze i 10–30 s niedeterminizmu; idzie z serwera, więc
-  `page.route()` i tak by go nie przechwycił. **Klucz serwisowy omija RLS, więc
+- **Dane**: zasiewane prosto do bazy kluczem serwisowym (`seedDayPlan`), a nie
+  przez klikanie „Generuj". Wyjątkiem są specs generowania (`critical-path`,
+  `generation-failure`, `generation-progress`): idą przez prawdziwą trasę i atrapę
+  dostawcy, bo wywołanie wychodzi z serwera i `page.route()` go nie przechwyci. **Klucz serwisowy omija RLS, więc
   nie wolno przez niego asertować** — czytałby dokładnie ten mechanizm, którego
   test pilnuje.
 - **Unikalność i sprzątanie**: `uniquePlanDate()` + `uniqueStamp()` i `afterEach`
-  kasujący po `id`. Baza wymusza `unique (user_id, plan_date)`, a konta są stałe,
+  kasujący po `id`; plan powstały przez UI kasuje `deleteTeacherDay`, po koncie i
+  dacie. Baza wymusza `unique (user_id, plan_date)`, a konta są stałe,
   więc bez tego drugi przebieg pod rząd pada. Sprzątanie po dacie, a nie po `id`,
   skasowałoby wiersz drugiego konta — czyli ten, o który chodzi w ryzyku #4.
 - **Hydracja jest obowiązkowa przed pierwszym kliknięciem**: `waitForIslands(page)`
@@ -654,6 +657,64 @@ ostrzeżeniem, nie błędem. Trzy niespodzianki przy wpinaniu:
   cache obrazów jest ogonem z właścicielem w `next-actions.md`.
 - `supabase status -o env` wypisuje `KEY="value"`, a `$GITHUB_ENV` zachowałby
   cudzysłowy w wartości — krok eksportu je zdejmuje.
+
+**Faza 4 — bramki w CI + e2e ścieżki krytycznej (2026-10-31).** Atrapa dostawcy
+stoi na granicy sieciowej: `astro.config.e2e.mjs` przepisuje URL w `astro dev`, bo
+wywołanie idzie z workerd i `page.route()` go nie widzi. Pusty tydzień ma w
+miesiącu jeden wiersz zamiast kafli dni, a specy #5 planują dni tego samego
+tygodnia równolegle, więc ścieżka krytyczna wchodzi przez `/plan/week` →
+„Jeden dzień”, a miesiąc sprawdza na końcu.
+
+Rytuał mutacji (każde psucie cofnięte, baseline zielony):
+
+| Psucie | Spec | Czerwień |
+| --- | --- | --- |
+| `generate` nie woła `saveGeneration` | ścieżka krytyczna | status trasy ≠ 200 |
+| `activity/[id]` odpowiada sukcesem z nowym tekstem bez zapisu | ścieżka krytyczna | tytuł po przeładowaniu |
+| `accept` odpowiada sukcesem z `accepted_at` bez zapisu | ścieżka krytyczna | baner po przeładowaniu |
+| atrapa zwraca 2 aktywności | ścieżka krytyczna | status trasy ≠ 200 |
+| wyspa ignoruje błąd generowania | awaria | brak `role="alert"` |
+| `GenerationProgress` się nie renderuje | w toku | brak etapu |
+
+Job `e2e` na zimnym runnerze: cały job 3,7–4,4 min, sam zestaw 43–60 s. `db` przy
+trafieniu w cache 2,9–3,2 min. Start stosu z cache (116 s) nie jest szybszy niż po
+pobraniu (96 s): cache chroni przed limitem ECR, nie oszczędza czasu.
+
+Trzy rzeczy, które wyszły dopiero na zimnym starcie albo na runnerze:
+
+- **F9 żył po stronie serwera.** `vite.optimizeDeps` nie sięga środowiska `ssr`, a
+  późno odkrywane były `@supabase/ssr` i `astro/env/runtime`. Pierwszy lokalny
+  przebieg na pustym cache padał na „Invalid hook call”. Po liście dla obu
+  środowisk (`astro.config.mjs`) zimny start jest czysty.
+- **Pusty `<Content />` w `legal-pages`** (2 z 5 przebiegów, `failOnFlakyTests`
+  zrobił z tego czerwień). `Content` z `.md` importuje runtime Astro wprost, a dwa
+  równoległe pierwsze wczytania na zimnym serwerze dev ścigają się w module runnerze:
+  `maybeRenderHead is not a function`. Błąd ginie w renderze, strona wychodzi bez
+  treści. Dotyczy tylko dev. `auth.setup.ts` wczytuje te strony po jednej przed
+  zestawem. Log serwera w CI (`stdout: "pipe"`) pokazał przyczynę po dwóch błędnych
+  hipotezach, więc zostaje.
+- **Cache z PR-a nie działa na innym PR-ze.** GitHub ogranicza wpis do jego refa.
+  Dopóki `master` nie ma własnego wpisu, każdy nowy PR pobiera obrazy i może paść na
+  `toomanyrequests` (PR #62 padł dwa razy z rzędu). Wpis powstaje przy pierwszym
+  zielonym `db` na `master`.
+
+Dowód stabilności: run 41241708302, próby 1–5, commit `26434dd`: `db` i `e2e` zielone,
+49 passed (48 testów + wczytanie stron), 0 `flaky`, 0 pobrań. Licznik ruszył od nowa po
+poprawce `legal-pages`; wcześniejsze czerwienie to runy 41238033442 i 41239492311
+(próba 3). Psucie `accept` (run 41241239661): 3 failed, artefakt, adnotacja na
+`critical-path.spec.ts:75`. Test zielony przy ponowieniu (run 41239922211): 48 passed,
+1 flaky, przebieg czerwony.
+
+Runy powyżej i PR #62 należą do prywatnego archiwum sprzed 2026-12-06. Powtórka dowodu w
+`arantasar/temio` (2026-12-22, PR #2): pięć zielonych przebiegów, run 51177843994 próby 1–2 i
+run 51180297177 próby 1–3; `e2e` za każdym razem 50 passed, 0 `flaky`, 0 błędów pobierania.
+Pierwszy przebieg nie miał cache i go zapisał, pozostałe z niego korzystały. Cały job `e2e`
+3,3–4,1 min, `db` z cache 2,0–2,7 min; oba czasy zaakceptowane przez właściciela.
+
+Dowód blokady (2026-12-22, PR #3, run 51182638041): `accept` odpowiada sukcesem bez zapisu.
+`e2e` czerwony w kroku `npm run test:e2e` (3 failed, 47 passed), czerwone też `ci` i `db`,
+`mergeStateStatus: BLOCKED`. Po cofnięciu psucia (commit `a2fcbaf`) ten sam PR miał
+`CLEAN`; zamknięty bez merge'a.
 
 ## 7. What We Deliberately Don't Test
 

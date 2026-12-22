@@ -9,8 +9,9 @@
 - **Start płatności przesunięty o miesiąc (2026-12-22, Janusz):** konta sprzed płatności mają pełny
   dostęp do **28.02.2027**, płatności ruszają **1.03.2027**, a na produkcji mają być do
   **2027-02-20**. Daty 31.01, 1.02 i 2027-01-20 w starszych wpisach poniżej to historia.
-- Z `M-03` zostały `S-25`, `S-26` i `S-27`. Blokują je Krok 9 (e2e w CI — gałąź
-  `feat/testing-ci-gates-e2e`, przed Fazą 5) i Krok 11 (formalności).
+- Z `M-03` zostały `S-25`, `S-26` i `S-27`. Blokują je Krok 9 (e2e w CI —
+  PR #2 w `arantasar/temio`, ochrona `master` włączona 2026-12-22, zostaje merge) i Krok 11
+  (formalności).
 
 ## Stan (2026-10-17)
 
@@ -51,9 +52,8 @@
 - **Monetyzacja ma decyzje** (2026-09-29, uzupełnione 2026-10-17): Free + Basic 19,99 zł teraz,
   Pro 39,99 zł później zaczynając od materiałów, B2C, JDG; testerzy, pełny Stripe, zwrot 14 dni.
   Pełny zapis: `monetization.md` §Decyzje.
-- `test-plan.md` §3: fazy 1–3 `complete`, faza 4 (Krok 9) `not started`. Testy bazy w CI jako
-  doradczy job `db`; e2e (Playwright, 37 testów, ryzyka #3, #4, #7–#17 oraz FR-024 z `S-18`)
-  chodzi lokalnie, poza CI.
+- `test-plan.md` §3: fazy 1–3 `complete`, faza 4 (Krok 9) `implementing`. Od 2026-12-22 `ci`, `db`,
+  `e2e` i `content-safety-gate` są wymaganymi checkami na `master`.
 - Otwarte pytania roadmapy: #5 limit regeneracji (właściciel: `S-21`), #9 generator bez tekstów
   piosenek i wierszyków (`M-04`); #3 (dług PRD za `S-04`, `S-05`, `S-08`) zostaje otwarte z wyboru.
 
@@ -273,7 +273,7 @@ Zacznij od **regeneracji tygodnia z zastępowaniem** — reszta paczki się o ni
 pgTAP (98 → 129 asercji, w tym cztery gałęzie `U0003` — dług z §6.4 zamknięty), atrapa w
 `npm test` (409 przed płatnym modelem, brak ponowienia, nowe testy `index` i `accept`) oraz
 nowa warstwa §6.3 — trasy wołane z prawdziwym klientem zalogowanym jako konto A albo B
-(`npm run test:db:api`). Obie warstwy bazy stoją w CI jako doradczy job `db`. Pomiar przy
+(`npm run test:db:api`). Obie warstwy bazy stoją w CI jako job `db` (od 2026-12-22 wymagany). Pomiar przy
 rytuale mutacji wyciągnął dwa ogony — patrz §Otwarte ogony po Kroku 6.
 
 **Dopiero po** slice'ie regeneracji tygodnia — patrz Pułapka 2. Spełnione: `S-09` i `S-10`
@@ -314,25 +314,12 @@ aktywności trafiły do Basic, a jedyną funkcją za płotem Pro na start są ma
 
 Na końcu, gdy ścieżki krytyczne są już stabilne.
 
-**Runner i konwencje są już postawione** (2026-09-03, poza rolloutem): konfiguracja,
-`storageState` dla dwóch kont, zasiew danych, reguły i test wzorcowy —
-`test-plan.md` §6.6. Fazie zostaje to, co jest jej właściwą treścią i czego dziś
-nie ma:
-
-- **wpięcie e2e do CI** — dziś `npm run test:e2e` chodzi wyłącznie lokalnie, bo
-  wymaga `npx supabase start` i klucza serwisowego w `.env.e2e`; workflow nie ma ani
-  jednego, ani drugiego (patrz §Otwarte ogony po warstwie e2e);
-- **ścieżka krytyczna z generowaniem** (login → dzień → hasło → generowanie → edycja
-  → akceptacja) — istniejące testy jej nie pokrywają i celowo omijają wywołanie LLM;
-  w CI trzeba będzie zdecydować, czym je zastąpić, bo `page.route()` nie przechwyci
-  wywołania idącego z serwera;
-- **pozostałe bramki** przed merge'em do `master`, który deployuje wprost na produkcję;
-- **stabilny pierwszy przebieg e2e** — dziś pierwszy pełny przebieg po zmianie zależności pada
-  (Vite re-optymalizuje zależności w trakcie i przeładowuje stronę), drugi przechodzi. W CI
-  każdy przebieg jest pierwszy. Poprawka i dowody: `context/archive/2026-09-29-design-foundation/follow-ups/review-fixes.md` F9.
+**Stan 2026-12-22:** fazy 1–4 zmiany `testing-ci-gates-e2e` zrobione, ochrona `master` włączona
+(`test-plan.md` §5). Zestaw e2e stoi w CI z atrapą dostawcy LLM, obejmuje ścieżkę krytyczną
+z generowaniem, a pierwszy zimny przebieg jest stabilny (`test-plan.md` §6.7). Zostaje merge PR #2.
 
 **Przesunięty przed Krok 14 (2026-09-29).** Warunek wejścia pierwszego slice'a płatności.
-Rozszerz przy okazji mapę ryzyk o płatności: webhook przyznający dostęp cudzemu kontu, limit
+Rozszerzenie mapy ryzyk o płatności przechodzi do `S-25` (`/10x-plan`, przed pierwszą fazą kodu): webhook przyznający dostęp cudzemu kontu, limit
 omijany równoległymi wywołaniami `week/day.ts`, dostęp, który nie wygasa.
 
 ### ✅ Krok 10 — design z Claude Design (zgłoszenie „design z Claude Design") — ZROBIONE 2026-09-30
@@ -564,14 +551,14 @@ przed kolejnym pełnym przebiegiem `npm run test:gate` na żywo.
 ## Otwarte ogony po warstwie e2e (2026-09-03, odświeżone 2026-09-19)
 
 Nie blokują żadnego kroku. Pierwszy wiersz jest domknięty — decyzja zapadła i została
-wykonana; pozostałe trzy należą do Kroku 9.
+wykonana; pozostałe trzy zamknął Krok 9 (`testing-ci-gates-e2e`).
 
 | Co | Właściciel / bramka wejścia |
 | --- | --- |
 | ~~**Gałąź `test/e2e-ownership-delete` niezmergowana, bez PR-a** (commit `5ba1d12`)~~ | ✅ **Zamknięte 2026-09-05** — PR #22 zmergowany (`1282ea2`), czyli wydany na produkcję przez Workers Builds. Decyzja wypadła na „PR teraz", zgodnie z argumentem, że reguły i test wzorcowy leżąc na gałęzi nie działają jako lever jakości dla kolejnych testów. Na `master` stoją Playwright, skrypty `test:e2e` / `test:e2e:ui` i `tests/e2e/E2E-RULES.md`, więc `test-plan.md` §4 i §6.6 opisują stan, który na `master` widać |
-| **e2e nie stoi w CI** — wymaga `npx supabase start` (Docker) i klucza serwisowego. `.env.e2e` jest gitignorowany, `.env.e2e.example` opisuje kształt | **Krok 9** (faza 4) — to jest dokładnie jej treść, nie ogon do zrobienia po drodze. Nie wpinaj tego doraźnie: sekret serwisowy w CI to decyzja o zakresie uprawnień, nie linijka w YAML-u |
-| **Ścieżka krytyczna z generowaniem bez pokrycia** — istniejące testy celowo omijają LLM (zasiew prosto do bazy), a §5 zakłada bramkę na pełnym przepływie | **Krok 9.** Wymaga rozstrzygnięcia, czym zastąpić dostawcę: `page.route()` nie zadziała, bo wywołanie idzie z serwera — kandydaci to atrapa na poziomie `webServer` (osobny tryb env) albo dopuszczenie jednego prawdziwego wywołania na przebieg |
-| **Ryzyko #5 (postęp przy 10–30 s) bez pokrycia przeglądarkowego** — jedyne pozostałe ryzyko, które jest w istotnej części widoczne wyłącznie w UI (`GenerationProgress`) | Naturalnie razem z poprzednim wierszem: oba potrzebują sterowalnego dostawcy, więc wstrzyknięcie opóźnienia i awarii to ta sama robota co atrapa generowania |
+| ~~**e2e nie stoi w CI**~~ | ✅ **Zamknięte 2026-12-22** — job `e2e`, wymagany check, bez sekretów repozytorium: klucze pochodzą z lokalnego stosu danego przebiegu |
+| ~~**Ścieżka krytyczna z generowaniem bez pokrycia**~~ | ✅ **Zamknięte 2026-12-22** — `tests/e2e/critical-path.spec.ts`; dostawcę zastępuje atrapa HTTP (`support/llm-stub.mjs`) |
+| ~~**Ryzyko #5 (postęp przy 10–30 s) bez pokrycia przeglądarkowego**~~ | ✅ **Zamknięte 2026-12-22** — `generation-progress.spec.ts` i `generation-failure.spec.ts` |
 
 ## Otwarte ogony po `edit-unaccepts-day` (S-12, 2026-09-21)
 
@@ -581,7 +568,7 @@ Nie blokują żadnego kroku. Oba wyszły z przeglądu implementacyjnego
 | Co | Właściciel / bramka wejścia |
 | --- | --- |
 | **`prd-v2.md` §Business Logic Changes reguła 2 opisuje nieprawdę** — mówi, że „edycja treści nie rusza tej etykiety [akceptacji]", co przestało być prawdą **2026-08-23** wraz z S-02: trigger `activities_edit_clears_acceptance` zeruje `accepted_at` przy każdej zmianie `title` albo `description`. `edit-unaccepts-day` świadomie tego nie poprawił (PRD v2 jest zamrożonym artefaktem M-02, a `CLAUDE.md` traktuje edycje `context/foundation/*` jako osobny tor) i zapisał to w §Migration Notes planu. Konsekwencja, jeśli zostanie: `S-10` ma `S-12` w prerekwizytach i będzie czytać ten akapit jako opis stanu wyjściowego | Brak formalnej bramki — edycja `context/foundation/*` idzie wprost na `master`. ✅ **Poprawione 2026-09-29** (po wydaniu `S-10`, więc z opóźnieniem): reguła 2 opisuje teraz trigger z `S-02`, reguła 1 opisuje stan po `S-10`, a akapit „Semantyka zastanych danych” ma dopisek, że obawa była bezpodstawna. Przy okazji sprawdzić §Constraints „Semantyka zastanych danych" (`prd-v2.md:281-285`), który ostrzega przed dniami zaakceptowanymi i edytowanymi po akceptacji — żadna ścieżka aplikacji nie mogła takiego wiersza wyprodukować od S-02 |
-| **`npm run build` tuż przed `npm run test:e2e` wywraca reużywany serwer dev** — `playwright.config.ts` ma `reuseExistingServer: !process.env.CI`, a build regeneruje `node_modules/.vite`. Serwer, który już stoi, miesza wtedy dwie generacje zoptymalizowanych zależności (`chunk-*.js?v=ecd2270b` obok `react-dom_server.js?v=e0d79318`), React dostaje pusty dispatcher i SSR wyspy pada na `TypeError: Cannot read properties of null (reading 'useState')` w pierwszym `useState` `DayPlanEditor`. Strona dnia renderuje się bez planu, więc **padają testy, które akurat weszły w to okno — najczęściej ryzyko #4 (`seed.spec`, `day-plan-ownership`), których żadna świeża zmiana nie dotyka**. Wyizolowane: mój kod + 6 starych testów przechodzi, 9 testów przy `--workers=2` przechodzi, 9 przy 5 workerach pada. To wyścig, więc większy zestaw trafia w nie częściej — `edit-unaccepts-day` podniósł zestaw z 6 do 9 testów i dlatego zaczęło być widać. **Dotyczy wyłącznie serwera dev; produkcja jedzie z artefaktu buildu, bez optymalizacji zależności w runtime.** Pułapka jest w diagnozie, nie w produkcie: następna osoba zobaczy czerwone ryzyko #4 i wyciągnie wniosek o regresji, której nie ma | Brak bramki — e2e nie stoi w CI (to treść **Kroku 9**), więc nic tego dziś nie łapie. Kandydaci na obejście, do rozstrzygnięcia razem z wpinaniem e2e do CI: `reuseExistingServer: false` (koszt: pełny start serwera na każdy przebieg lokalnie), czyszczenie `node_modules/.vite` w skrypcie `test:e2e`, albo rozgrzanie serwera jednym żądaniem przed wpuszczeniem workerów. **Nie zmieniaj `fullyParallel` ani liczby workerów jako lekarstwa** — równoległość jest tu celowo testem niezależności testów (`playwright.config.ts:22-23`), a jej obniżenie schowałoby objaw i zabrało sygnał |
+| **`npm run build` tuż przed `npm run test:e2e` wywraca reużywany serwer dev** — `playwright.config.ts` ma `reuseExistingServer: !process.env.CI`, a build regeneruje `node_modules/.vite`. Serwer, który już stoi, miesza wtedy dwie generacje zoptymalizowanych zależności (`chunk-*.js?v=ecd2270b` obok `react-dom_server.js?v=e0d79318`), React dostaje pusty dispatcher i SSR wyspy pada na `TypeError: Cannot read properties of null (reading 'useState')` w pierwszym `useState` `DayPlanEditor`. Strona dnia renderuje się bez planu, więc **padają testy, które akurat weszły w to okno — najczęściej ryzyko #4 (`seed.spec`, `day-plan-ownership`), których żadna świeża zmiana nie dotyka**. Wyizolowane: mój kod + 6 starych testów przechodzi, 9 testów przy `--workers=2` przechodzi, 9 przy 5 workerach pada. To wyścig, więc większy zestaw trafia w nie częściej — `edit-unaccepts-day` podniósł zestaw z 6 do 9 testów i dlatego zaczęło być widać. **Dotyczy wyłącznie serwera dev; produkcja jedzie z artefaktu buildu, bez optymalizacji zależności w runtime.** Pułapka jest w diagnozie, nie w produkcie: następna osoba zobaczy czerwone ryzyko #4 i wyciągnie wniosek o regresji, której nie ma | ✅ **Zamknięte 2026-12-22 w Kroku 9:** `dev:e2e` ma własny cache Vite (`node_modules/.vite-e2e`), a CI zawsze startuje świeży serwer. Kandydaci rozważani wcześniej: `reuseExistingServer: false` (koszt: pełny start serwera na każdy przebieg lokalnie), czyszczenie `node_modules/.vite` w skrypcie `test:e2e`, albo rozgrzanie serwera jednym żądaniem przed wpuszczeniem workerów. **Nie zmieniaj `fullyParallel` ani liczby workerów jako lekarstwa** — równoległość jest tu celowo testem niezależności testów (`playwright.config.ts:22-23`), a jej obniżenie schowałoby objaw i zabrało sygnał |
 | **Wyścig odczyt–zapis w trasie edycji raportuje stan sprzed zapisu, nie skutek** — `acceptance_cleared` to dosłownie `wasAccepted`, a trigger jest warunkowy (`when old.title is distinct from new.title or …`), więc zapis bez zmiany treści zwraca `true`, choć nic nie zdjął. Wyspę ratuje dopiero złożony warunek w `AcceptanceBanner` (`!acceptedAt && clearedByEdit`), czyli obrona w głąb, nie kontrakt. Finding F2 przeglądu, świadomie pominięty przy triage'u | Brak bramki. Jeśli pole zacznie czytać ktokolwiek poza `DayPlanEditor` — np. powierzchnie akceptacji w tygodniu z `S-11` — **najpierw** policzyć je z faktu po zapisie: `wasAccepted && saved.plan.accepted_at === null`, i dołożyć piąty przypadek do `activity/[id].test.ts` (dziś `savedDay()` zawsze buduje `accepted_at: null`, więc wszystkie cztery dzielą jeden kształt po zapisie) |
 
 ## Otwarte ogony po Kroku 6 (`testing-write-ownership`, 2026-09-30)
@@ -591,9 +578,10 @@ Nie blokują żadnego kroku. Wyszły z researchu, z rytuału mutacji fazy 3 test
 | Co | Właściciel / bramka wejścia |
 | --- | --- |
 | **Zgoda dnia (`confirm_replace`, boolean) nie jest związana z wersją zatwierdzenia, w przeciwieństwie do tygodnia** (`p_confirm_accepted` = data + `accepted_at`). Karta dnia otwarta, dzień zatwierdzony na nowo w drugiej karcie po zgodzie w pierwszej — zgoda z pierwszej karty zastąpi nową wersję. `S-10` zostawił to świadomie (`context/archive/2026-09-28-accepted-day-replacement/plan-brief.md:42`); faza 3 **celowo** nie przypięła tej asymetrii testem jako zamierzonej. Szczegóły: `context/archive/2026-09-30-testing-write-ownership/research.md` §Ryzyko #3 | **Przyszły slice ścieżki dnia** — kandydat do PRD v3 w **Kroku 12** (`/10x-shape` ma go zobaczyć na liście). Zmiana dotyka `save_day_plan_generation` (parametr zgody), `generate.ts` i `DayPlanEditor` |
-| **`DELETE … .maybeSingle()` nie jest obroną w głąb za RLS.** Zmierzone 2026-09-30 z poluzowanymi politykami select + delete: kasowanie po dacie trafia w wiersze **obu** kont, PostgREST odpowiada 406 `PGRST116` — i **nic nie wycofuje**, oba wiersze znikają. Magazyn mapuje `PGRST116` na `not_found`, więc nauczyciel czyta „Ten dzień nie ma planu do usunięcia." po skasowaniu cudzego dnia. Dziś bezpieczne, bo RLS stoi i `index.db.test.ts` go pilnuje; jedyną linią jest jednak RLS. Pomiar: komentarz w `src/pages/api/day-plan/index.db.test.ts` | **Krok 9** (faza 4 test-planu) albo pierwsza zmiana dotykająca `deleteDayPlan`, cokolwiek wcześniej. Kandydaci: RPC kasujący `where user_id = auth.uid() and plan_date = …` z `get diagnostics` i `raise` przy ≠ 1 wierszu, albo kasowanie po `id` odczytanym wcześniej przez RLS. Nie filtr `user_id` w kodzie aplikacji — `day-plan-store.ts` zabrania go świadomie |
-| **Job `db` pada na limicie pobrań `public.ecr.aws`** (`toomanyrequests: Data limit exceeded` w `supabase start`). Pierwszy raz przy wpinaniu, drugi na PR #39 (run 36768531052, 2026-09-30) — próg „jeśli zacznie się powtarzać” z `test-plan.md` §6.7 przekroczony. Job jest doradczy, więc czerwień nie blokuje, ale uczy ignorować znaczek | **Krok 9** (faza 4 test-planu — dotyka CI) albo trzeci taki przebieg, cokolwiek wcześniej. Kandydaci: cache obrazów Dockera w Actions, ponowienie `supabase start` z odstępem |
+| **`DELETE … .maybeSingle()` nie jest obroną w głąb za RLS.** Zmierzone 2026-09-30 z poluzowanymi politykami select + delete: kasowanie po dacie trafia w wiersze **obu** kont, PostgREST odpowiada 406 `PGRST116` — i **nic nie wycofuje**, oba wiersze znikają. Magazyn mapuje `PGRST116` na `not_found`, więc nauczyciel czyta „Ten dzień nie ma planu do usunięcia." po skasowaniu cudzego dnia. Dziś bezpieczne, bo RLS stoi i `index.db.test.ts` go pilnuje; jedyną linią jest jednak RLS. Pomiar: komentarz w `src/pages/api/day-plan/index.db.test.ts` | **Pierwsza zmiana dotykająca `deleteDayPlan`, najpóźniej `S-25`** (Krok 9 tego nie objął). Kandydaci: RPC kasujący `where user_id = auth.uid() and plan_date = …` z `get diagnostics` i `raise` przy ≠ 1 wierszu, albo kasowanie po `id` odczytanym wcześniej przez RLS. Nie filtr `user_id` w kodzie aplikacji — `day-plan-store.ts` zabrania go świadomie |
+| **Limit pobrań `public.ecr.aws`** (`toomanyrequests: Data limit exceeded`). Od Kroku 9 obrazy idą z cache Actions, ale GitHub usuwa wpis po 7 dniach bez użycia, a wpis z PR-a nie działa na innym PR-ze, dopóki `master` nie ma własnego. `db` i `e2e` są wymagane, więc taka czerwień blokuje merge | **Janusz:** czerwień z `toomanyrequests` to ponowienie joba, nie regresja. Ponowna ocena (ponawianie `supabase start` z odstępem albo własne lustro obrazów) przy trzecim takim przebiegu po 2026-12-22 |
 | **Przypięta wersja Postgresa w jobie `db` (`17.6.1.127`) podbija się ręcznie.** Krok w `.github/workflows/ci.yml` pisze `supabase/.temp/postgres-version` (wewnętrzny plik CLI), bo bez niego CI dostaje domyślny obraz CLI, na którym serwer padał. Po aktualizacji projektu na produkcji CI po cichu testuje starszy Postgres | **Ten, kto podbija Postgresa projektu w dashboardzie Supabase** — w tej samej zmianie podbija wartość w `ci.yml` (porównać z `supabase/.temp/postgres-version` po `npx supabase link`). Przegląd przy każdej aktualizacji `supabase` CLI w `package.json` |
+| **Pliki `src/pages/**/*.test.ts` są trasami na produkcji.** Astro routuje je jak strony, więc 20 plików trafia do paczki Workera razem z vitestem. Sprawdzone 2026-10-31: `/api/contact.test` i `/api/contact.db.test` na `temio.pl` odpowiadają 500, a nieistniejąca trasa 404. Sekrety e2e nie jadą w paczce, ale każdy może wywołać te trasy. Stan sprzed `testing-ci-gates-e2e`; znalezione w jego przeglądzie (F1). Przyczyna 500 nie została ustalona | **Osobna zmiana zaraz po merge'u `testing-ci-gates-e2e`, najpóźniej przed `S-25`.** Kandydat: wyprowadzić testy tras poza `src/pages` i poprawić konfigurację Vitesta. Weryfikacja: `curl -I` tych dwóch adresów daje 404 |
 
 ## Pułapki — pięć rzeczy, o które łatwo się potknąć
 
