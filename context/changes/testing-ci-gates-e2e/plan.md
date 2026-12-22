@@ -504,7 +504,7 @@ Brak migracji bazy. Wycofanie ochrony: `DELETE /repos/{owner}/{repo}/branches/ma
 #### Manual
 
 - [x] 4.6 Czas joba zapisany w §6.7 i akceptowalny
-- [ ] 4.7 Raport HTML z artefaktu otwiera się z trace'em
+- [x] 4.7 Raport HTML z artefaktu otwiera się z trace'em
 
 ### Phase 5: Egzekwowanie i dokumentacja
 
@@ -512,12 +512,12 @@ Brak migracji bazy. Wycofanie ochrony: `DELETE /repos/{owner}/{repo}/branches/ma
 
 - [x] 5.1 Ochrona zwraca cztery wymagane checki
 - [x] 5.2 Tymczasowy czerwony PR ma `BLOCKED`
-- [ ] 5.3 Ten sam PR po naprawie ma `CLEAN`
+- [x] 5.3 Ten sam PR po naprawie ma `CLEAN`
 - [x] 5.4 Akapit o `403` w test-planie zaktualizowany
 - [x] 5.5 `npm run lint`, `npm test`, `npm run build` przechodzą
 
 #### Manual
 
-- [ ] 5.6 Właściciel widzi zablokowany merge przy czerwonym `e2e`
+- [x] 5.6 Właściciel widzi zablokowany merge przy czerwonym `e2e`
 - [ ] 5.7 Po merge'u generowanie na produkcji działa
 - [ ] 5.8 Pierwszy commit `chore`/`docs` przechodzi zgodnie z ustaleniem

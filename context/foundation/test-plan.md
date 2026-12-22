@@ -713,7 +713,8 @@ Pierwszy przebieg nie miał cache i go zapisał, pozostałe z niego korzystały.
 
 Dowód blokady (2026-12-22, PR #3, run 51182638041): `accept` odpowiada sukcesem bez zapisu.
 `e2e` czerwony w kroku `npm run test:e2e` (3 failed, 47 passed), czerwone też `ci` i `db`,
-`mergeStateStatus: BLOCKED`.
+`mergeStateStatus: BLOCKED`. Po cofnięciu psucia (commit `a2fcbaf`) ten sam PR miał
+`CLEAN`; zamknięty bez merge'a.
 
 ## 7. What We Deliberately Don't Test
 
