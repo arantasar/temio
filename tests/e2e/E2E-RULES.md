@@ -61,6 +61,17 @@ kieruje wywołanie dostawcy na `support/llm-stub.mjs`. Dzieją się na stałym
 dniu slotu `3`, więc sprzątają `deleteTeacherDay` przed testem i po nim. Nowy
 test generowania to świadoma decyzja, nie domyślny wybór.
 
+Playwright uruchamia atrapę sam. Przy ręcznej pracy na serwerze e2e potrzebne są
+dwa terminale, bo `dev:e2e` tylko kieruje wywołania na port 4398:
+
+```bash
+node tests/e2e/support/llm-stub.mjs
+npm run dev:e2e
+```
+
+Bez atrapy generowanie kończy się błędem „Nie udało się połączyć z OpenRouter".
+Do prawdziwego dostawcy nic wtedy nie wychodzi.
+
 **Klucz serwisowy służy wyłącznie do zasiewu i sprzątania — nigdy do asercji.**
 Omija RLS, czyli dokładnie ten mechanizm, którego te testy pilnują; asercja
 czytająca tą drogą dowodziłaby istnienia wiersza, a nie tego, że drugie konto go

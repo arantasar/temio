@@ -476,7 +476,7 @@ Brak migracji bazy. Wycofanie ochrony: `DELETE /repos/{owner}/{repo}/branches/ma
 
 #### Manual
 
-- [ ] 2.7 Ręczne generowanie na `dev:e2e` działa bez kosztu
+- [x] 2.7 Ręczne generowanie na `dev:e2e` działa bez kosztu
 
 ### Phase 3: Ścieżka krytyczna i ryzyko #5
 
