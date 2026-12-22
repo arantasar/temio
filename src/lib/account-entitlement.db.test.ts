@@ -20,7 +20,7 @@ function plusOneMonth(isoDate: string): string {
 }
 
 /** Accounts created before payments start get access until this day (S-30). */
-const BEFORE_PAYMENTS_UNTIL = "2027-01-31";
+const BEFORE_PAYMENTS_UNTIL = "2027-02-28";
 
 /** The later of two ISO dates - string order is date order. */
 function laterOf(a: string, b: string): string {
@@ -37,7 +37,7 @@ afterEach(async () => {
 });
 
 describe("account entitlement at sign-up", () => {
-  it("gives an account created through gotrue access until the later of a month and 31.01.2027, readable by its owner", async () => {
+  it("gives an account created through gotrue access until the later of a month and 28.02.2027, readable by its owner", async () => {
     const teacher = await newTeacher(`api-trial-${uniqueStamp()}@example.test`);
     created.push(teacher.userId);
 

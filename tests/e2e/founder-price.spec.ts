@@ -27,7 +27,7 @@ test.describe("FR-028 — cennik dla odwiedzającego bez konta", () => {
     await expect(basic).not.toContainText("159 zł");
 
     await basic.getByRole("link", { name: "Jak dostać cenę założycielską" }).click();
-    const founder = page.getByRole("region", { name: "Załóż konto przed 1 lutego 2027" });
+    const founder = page.getByRole("region", { name: "Załóż konto przed 1 marca 2027" });
     await expect(founder).toBeInViewport();
     await expect(founder).toContainText("Każde konto założone przed startem płatności dostaje cenę założycielską");
 
