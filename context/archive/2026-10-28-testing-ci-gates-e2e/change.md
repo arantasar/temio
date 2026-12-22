@@ -1,10 +1,10 @@
 ---
 change_id: testing-ci-gates-e2e
 title: Test rollout Phase 4 — CI quality gates and critical-path e2e
-status: impl_reviewed
+status: archived
 created: 2026-10-28
-updated: 2026-10-31
-archived_at: null
+updated: 2026-12-22
+archived_at: 2026-12-22T22:56:27Z
 ---
 
 ## Notes
