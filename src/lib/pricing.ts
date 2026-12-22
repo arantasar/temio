@@ -14,17 +14,17 @@ import { addDays, formatLegalDate } from "@/lib/legal";
 
 /**
  * The day payments start. Equals the constant in `start_trial_entitlement`
- * (`supabase/migrations/20261018160000_trial_until_launch.sql`, 2027-01-31)
+ * (`supabase/migrations/20261222120000_payments_start_march.sql`, 2027-02-28)
  * plus one day. It is also the founder-price cut-off: an account created
  * before it gets the founder price (FR-036). Payments delayed means a new
  * migration moving that constant, and this file, in one pr.
  */
-export const PAYMENTS_START_ON = "2027-02-01";
+export const PAYMENTS_START_ON = "2027-03-01";
 
 /** The last day of full access for an account created before payments (S-30). */
 export const BEFORE_PAYMENTS_ACCESS_UNTIL = addDays(PAYMENTS_START_ON, -1);
 
-/** „1 lutego 2027” - how the page names the start of payments. */
+/** „1 marca 2027” - how the page names the start of payments. */
 export const PAYMENTS_START_LABEL = formatLegalDate(PAYMENTS_START_ON);
 
 /** A value the billing toggle swaps; yearly is the default (FR-028). */

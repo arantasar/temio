@@ -39,16 +39,16 @@ function everyText(): string[] {
 
 describe("pricing — dates", () => {
   it("names the start of payments as the page prints it", () => {
-    expect(formatLegalDate(PAYMENTS_START_ON)).toBe("1 lutego 2027");
-    expect(PAYMENTS_START_LABEL).toBe("1 lutego 2027");
+    expect(formatLegalDate(PAYMENTS_START_ON)).toBe("1 marca 2027");
+    expect(PAYMENTS_START_LABEL).toBe("1 marca 2027");
   });
 
   it("starts payments the day after accounts from before payments lose full access (S-30)", () => {
-    expect(BEFORE_PAYMENTS_ACCESS_UNTIL).toBe("2027-01-31");
+    expect(BEFORE_PAYMENTS_ACCESS_UNTIL).toBe("2027-02-28");
   });
 
   it("gives the founder price to accounts created before payments start (FR-036)", () => {
-    expect(FOUNDER_ELIGIBILITY).toBe("dla kont założonych przed 1 lutego 2027");
+    expect(FOUNDER_ELIGIBILITY).toBe("dla kont założonych przed 1 marca 2027");
   });
 });
 

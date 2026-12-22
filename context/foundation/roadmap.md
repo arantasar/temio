@@ -3,7 +3,7 @@ project: 10xPreschool
 version: 3
 status: draft
 created: 2026-10-01
-updated: 2026-10-28
+updated: 2026-12-22
 prd_version: 3
 main_goal: quality
 top_blocker: external
@@ -24,7 +24,7 @@ milestone_status: active
 
 - **Intent:** Nauczycielka posługuje się kontem i usługą bez pomocy właściciela — odzyskuje i zmienia hasło, usuwa konto, czyta regulamin, politykę prywatności i FAQ, pisze przez formularz — generowanie ma limit, który zatrzymuje wyłącznie nadużycie, bramka bezpieczeństwa treści znów pracuje, a nauczycielka **może zapłacić za Basic** (subskrypcja albo dostęp jednorazowy, z gwarancją zwrotu 14 dni) albo zostać na planie darmowym. _(Do 2026-10-17 płatności wchodziły dopiero po bramie zapisów — zdjęta, patrz §Open Roadmap Questions #1.)_
 - **Source materials:** `context/foundation/prd-v3.md` (v3), poprzedzone `shape-notes.md` (2026-10-01, runda Sokratejska przy każdym z 17 FR) i `monetization.md` (§Decyzje 2026-09-29).
-- **Done when:** wszystkie pozycje `F-02`, `S-16`…`S-29` są `done`, z płatnościami wydanymi kompletem (Guardrail 3). **Termin: płatności na produkcji do 2027-01-20** — testerzy (do 5 osób z zaproszenia, Basic gratis do 31.01.2027) muszą móc zapłacić w oknie planowania lutego (PRD v3 `hard_deadline`, aktualizacja 2026-10-17). **2026-10-18:** termin zostaje, zmienia się powód — testerzy mają dostęp bezterminowy, a do 31.01.2027 trwa Basic wszystkich kont założonych przed startem płatności (`S-30`); od lutego płatności działają i kamień sprawdza, czy aplikacja na siebie zarabia.
+- **Done when:** wszystkie pozycje `F-02`, `S-16`…`S-29` są `done`, z płatnościami wydanymi kompletem (Guardrail 3). **Termin: płatności na produkcji do 2027-01-20** — testerzy (do 5 osób z zaproszenia, Basic gratis do 31.01.2027) muszą móc zapłacić w oknie planowania lutego (PRD v3 `hard_deadline`, aktualizacja 2026-10-17). **2026-10-18:** termin zostaje, zmienia się powód — testerzy mają dostęp bezterminowy, a do 31.01.2027 trwa Basic wszystkich kont założonych przed startem płatności (`S-30`); od lutego płatności działają i kamień sprawdza, czy aplikacja na siebie zarabia. **2026-12-22 (Janusz): start przesunięty o miesiąc** — Basic kont sprzed płatności trwa do **28.02.2027**, płatności ruszają **1.03.2027**, a termin na produkcji to **2027-02-20**. Wcześniejsze daty w tym pliku (31.01, 1.02, 2027-01-20) w zapisach decyzji zostają jako historia.
 - **Scope anchors:** FR-022…FR-039; US-04, US-05; Guardraile 1–3 z PRD v3 §Success Criteria; cztery niezmienniki `M-02`.
 - **Czego ten kamień nie robi:** nie spłaca długu PRD za `S-04`, `S-05` i `S-08` (Open Roadmap Questions #10 — ślad kontrolny: obietnica spłaty nie może tu wrócić); nie zmienia wytycznych generowania ani promptu (to `M-04`); nie buduje Pro.
 
@@ -44,7 +44,7 @@ startu płatności dostają Basic do 31.01.2027, potem cenę założycielską (`
 
 ## North star
 
-**S-25: Nauczycielka wykupuje Basic jako subskrypcję kartą, zarządza nią i może dostać zwrot** — od 2026-10-17 (brama zdjęta, testerzy z terminem 31.01.2027) to ta pozycja dowodzi, że kamień ma sens: pierwsza prawdziwa złotówka od testerki po prezencie. **2026-10-18:** od nauczycielki spoza grupy testerów, której Basic skończył się 31.01.2027 (`S-30`) — pytanie kamienia brzmi teraz „czy aplikacja na siebie zarabia”. Do 2026-10-17 gwiazdą przewodnią był `S-22` (zapis jako jedyny pomiar chęci płacenia).
+**S-25: Nauczycielka wykupuje Basic jako subskrypcję kartą, zarządza nią i może dostać zwrot** — od 2026-10-17 (brama zdjęta, testerzy z terminem 31.01.2027) to ta pozycja dowodzi, że kamień ma sens: pierwsza prawdziwa złotówka od testerki po prezencie. **2026-10-18:** od nauczycielki spoza grupy testerów, której Basic skończył się 28.02.2027 (`S-30`) — pytanie kamienia brzmi teraz „czy aplikacja na siebie zarabia”. Do 2026-10-17 gwiazdą przewodnią był `S-22` (zapis jako jedyny pomiar chęci płacenia).
 
 > **Gwiazda przewodnia** to najmniejsza pozycja dowożąca wartość od końca do końca, której
 > udane wdrożenie dowodzi, że cały kamień ma sens — dlatego planuje się ją tak wcześnie, jak
@@ -53,13 +53,13 @@ startu płatności dostają Basic do 31.01.2027, potem cenę założycielską (`
 > jest wart zrobienia niezależnie od wyniku zapisu. `S-22` stoi więc ostatni w rdzeniu, ale jest
 > pierwszą pozycją, po której kamień wie, którą z dwóch dróg §Milestone idzie.
 > **Aktualizacja 2026-10-17:** dwóch dróg już nie ma — `S-25` wymaga `S-23` i Kroku 9, więc
-> przy terminie 2027-01-20 planuje się go zaraz po nich, a nie na końcu.
+> przy terminie 2027-02-20 planuje się go zaraz po nich, a nie na końcu.
 
 ## At a glance
 
 Numeracja kontynuuje poprzednie kamienie — `F-01` i `S-01`…`S-15` są `done` (§Done), więc pierwszy
 nowy fundament to `F-02`, a pierwszy nowy slice `S-16`. Pozycje `S-23`…`S-27` to **krok 7
-(płatności)** — od 2026-10-17 bez warunku, z terminem 2027-01-20; `blocked` już tylko na
+(płatności)** — od 2026-10-17 bez warunku, z terminem 2027-02-20; `blocked` już tylko na
 prerekwizytach z tabeli (Krok 9, konto operatora płatności).
 
 | ID   | Change ID                  | Outcome (user can …)                                                                                     | Prerequisites                                    | PRD refs                       | Status   |
@@ -71,7 +71,7 @@ prerekwizytach z tabeli (Krok 9, konto operatora płatności).
 | S-19 | help-and-contact           | przeczytać FAQ i napisać do właściciela przez formularz, z kontem lub bez                                | —                                                | FR-025, FR-026                 | done     |
 | S-20 | legal-pages                | przeczytać regulamin i politykę prywatności bez konta                                                     | —                                                | FR-025                         | done     |
 | S-21 | fair-use-limit             | generować jak dziś, a przy nadużyciu dostać komunikat z terminem powrotu i kontaktem                     | S-19                                             | FR-027, FR-038                 | done     |
-| S-22 | founder-price-signup       | zobaczyć cennik Darmowy/Basic z tabelą porównania planów i dowiedzieć się, że cenę założycielską daje konto założone przed 1 lutego 2027 | F-02, S-16, S-17, S-18, S-19, S-20, S-21         | FR-028, FR-036, US-05          | done     |
+| S-22 | founder-price-signup       | zobaczyć cennik Darmowy/Basic z tabelą porównania planów i dowiedzieć się, że cenę założycielską daje konto założone przed 1 marca 2027 | F-02, S-16, S-17, S-18, S-19, S-20, S-21         | FR-028, FR-036, US-05          | done     |
 | S-28 | fair-use-overrides         | (właściciel) dać wybranym kontom limit generowania bez sufitu albo podwyższony, bez deployu              | S-21                                             | FR-027, FR-038                 | done     |
 | S-29 | print-redesign             | drukować plan tygodnia i miesiąca w układzie i barwach aplikacji, nie w czerni i bieli                   | —                                                | —                              | done     |
 | S-23 | trial-entitlement          | jako nowe konto dostać pierwszy miesiąc pełnego Basic bez karty i widzieć stan swojego planu             | S-21, S-28                                       | FR-030                         | done     |
@@ -79,7 +79,7 @@ prerekwizytach z tabeli (Krok 9, konto operatora płatności).
 | S-25 | basic-subscription         | wykupić Basic jako subskrypcję kartą, zarządzać nią, anulować ją i w 14 dni dostać zwrot                 | F-02, S-18, S-22, S-23, Krok 9, konto operatora  | FR-032, FR-034, FR-035, FR-039, FR-024 | blocked  |
 | S-26 | one-time-access            | wykupić Basic jednorazowo (miesiąc albo rok szkolny) BLIK-iem albo przelewem, z gwarancją zwrotu         | F-02, S-23, Krok 9, konto operatora              | FR-033, FR-039                 | blocked  |
 | S-27 | free-tier-limit            | na planie darmowym zaplanować pięć dni roboczych w miesiącu, a po wygaśnięciu planu zachować swoje plany | S-21, S-25                                       | FR-031, FR-037                 | blocked  |
-| S-30 | trial-until-launch         | jako konto założone przed startem płatności mieć pełny Basic do 31.01.2027, a po starcie — przez miesiąc | S-23                                             | FR-030                         | done     |
+| S-30 | trial-until-launch         | jako konto założone przed startem płatności mieć pełny Basic do 28.02.2027, a po starcie — przez miesiąc | S-23                                             | FR-030                         | done     |
 | S-31 | planning-horizon           | generować plany najwyżej kilka tygodni naprzód, tak by nikt nie zrobił zapasu na lata w okresie próbnym | S-21                                             | FR-027                         | done     |
 
 ## Streams
@@ -91,7 +91,7 @@ Navigation aid — groups items that share a Prerequisites chain. Canonical orde
 | A      | Bezpieczeństwo treści              | `F-02`                                                       | Pierwszy przy celu `quality` — dług `S-15` i warunek sprzedaży. Dołącza do strumienia D w `S-22`, `S-25`, `S-26`.                           |
 | B      | Konto                              | `S-16` / `S-17` / `S-18` (równolegle)                        | Trzy niezależne pozycje bez prerekwizytów; `S-18` wraca w strumieniu D jako prerekwizyt `S-25` (usunięcie konta kończy subskrypcję).       |
 | C      | Informacja, kontakt i limit        | `S-19` → `S-21`; `S-20` równolegle                           | `S-19` stawia ochronę przed automatami, z której korzysta `S-22`; `S-20` czeka na zewnętrzną treść prawną — główne ryzyko kamienia.        |
-| D      | Cennik i płatności                 | `S-21` → `S-28` → `S-23` → `S-30` → `S-25` (z uprzedzeniem dawnego `S-24`) / `S-26` → `S-27`; `S-22` przed `S-25`; `S-31` (horyzont) przed `S-30` albo razem z nim; `S-29` (wydruki) niezależnie | Od 2026-10-17 bez bramy, termin 2027-01-20. Ścieżka krytyczna: Krok 11 (formalności, poza kodem) i Krok 9 (e2e w CI) → `S-25`. Płatności kompletem (Guardrail 3). |
+| D      | Cennik i płatności                 | `S-21` → `S-28` → `S-23` → `S-30` → `S-25` (z uprzedzeniem dawnego `S-24`) / `S-26` → `S-27`; `S-22` przed `S-25`; `S-31` (horyzont) przed `S-30` albo razem z nim; `S-29` (wydruki) niezależnie | Od 2026-10-17 bez bramy, termin 2027-02-20. Ścieżka krytyczna: Krok 11 (formalności, poza kodem) i Krok 9 (e2e w CI) → `S-25`. Płatności kompletem (Guardrail 3). |
 
 ## Baseline
 
@@ -292,10 +292,10 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** Konto operatora płatności i formalności (JDG, księgowy, faktury) — Krok 11 `next-actions.md`; PRD §Constraints „Zależności zewnętrzne".
 - **Unknowns:**
   - ~~Zwrot~~ — **rozstrzygnięte 2026-10-17:** gwarancja 14 dni bez podawania przyczyny (FR-039); zwrot cofa datę dostępu o okres opłacony zwracaną płatnością. Ścieżkę (samoobsługa czy prośba przez formularz) rozstrzyga `/10x-plan`.
-  - Termin 2027-01-20 przy zależności zewnętrznej (Krok 11: JDG, Stripe, faktury, księgowa). Owner: Janusz. Block: tak — formalności nie zależą od kodu i są ścieżką krytyczną.
-  - **Cennik z `S-22` przestaje być prawdziwy 2027-02-01** (`PAYMENTS_START_ON`): „Płatności ruszą 1 lutego 2027”, „Załóż konto przed 1 lutego 2027” i „Zanim zmienią się zasady, napiszemy” nie mają bramki daty. Przed tą datą `S-25` przepisuje `/cennik`; jeśli płatności się opóźnią — nowa migracja przesuwa stałą `S-30` razem z `pricing.ts` (CLAUDE.md §Pricing page). Owner: Janusz. Block: nie (impl-review S-22, F3).
+  - Termin 2027-02-20 (do 2026-12-22: 2027-01-20) przy zależności zewnętrznej (Krok 11: JDG, Stripe, faktury, księgowa). Owner: Janusz. Block: tak — formalności nie zależą od kodu i są ścieżką krytyczną.
+  - **Cennik z `S-22` przestaje być prawdziwy 2027-03-01** (`PAYMENTS_START_ON`): „Płatności ruszą 1 marca 2027”, „Załóż konto przed 1 marca 2027” i „Zanim zmienią się zasady, napiszemy” nie mają bramki daty. Przed tą datą `S-25` przepisuje `/cennik`; jeśli płatności się opóźnią — nowa migracja przesuwa stałą `S-30` razem z `pricing.ts` (CLAUDE.md §Pricing page). Owner: Janusz. Block: nie (impl-review S-22, F3).
   - **Cena założycielska = konto założone przed `PAYMENTS_START_ON` (FR-035, FR-036), bez listy i bez limitu ~100 osób** (decyzja 2026-10-18). `S-25` przyznaje ją każdemu takiemu kontu i wysyła mu wiadomość o nowych zasadach, zanim limit planu darmowego go dotknie — `/cennik` już to obiecuje. Owner: Janusz. Block: nie.
-  - **Uprzedzenie kont sprzed płatności — zakres dawnego `S-24` (2026-10-28):** każde konto z Basic do 31.01.2027 dowiaduje się przed tą datą, co stanie się 1.02 (płatności, plan darmowy z `S-27`). Wiadomość musi wyjść przed wydaniem `S-27`, inaczej nauczycielka pozna nowe zasady przy pierwszym limicie; kanał (e-mail, komunikat w aplikacji) rozstrzyga `/10x-plan`. Owner: `/10x-plan`. Block: nie.
+  - **Uprzedzenie kont sprzed płatności — zakres dawnego `S-24` (2026-10-28):** każde konto z Basic do 28.02.2027 dowiaduje się przed tą datą, co stanie się 1.03 (płatności, plan darmowy z `S-27`). Wiadomość musi wyjść przed wydaniem `S-27`, inaczej nauczycielka pozna nowe zasady przy pierwszym limicie; kanał (e-mail, komunikat w aplikacji) rozstrzyga `/10x-plan`. Owner: `/10x-plan`. Block: nie.
 - **Risk:** Guardrail 3 — „płatności kompletem albo wcale": zakup, zarządzanie, anulowanie, wygaśnięcie i zwrot wychodzą jednym wydaniem, bo połowa integracji dotyczy cudzych pieniędzy. Dostęp przyznaje wyłącznie potwierdzenie od operatora — ryzyka do mapy testów z Kroku 9: potwierdzenie przyznające dostęp cudzemu kontu, dostęp, który nie wygasa. Regulamin z `S-20` do przepisania przed wydaniem.
 - **Status:** blocked
 
@@ -327,9 +327,9 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Risk:** Ostatnia, bo jako jedyna **odbiera** coś użytkownikowi — przed nią musi istnieć uprzedzenie i działający zakup (oba w `S-25`), inaczej cennik w miejscu generowania jest ścianą bez drzwi. Reguła „to, co zaplanowane, nigdy nie jest odbierane" wiąże: tydzień przecinający dwa miesiące liczy dni do ich miesięcy (FR-031), a zatwierdzanie, usuwanie i druk tygodnia nie podlegają limitowi.
 - **Status:** blocked
 
-### S-30: Basic do 31.01.2027 dla kont sprzed startu płatności (krok 7)
+### S-30: Basic do 28.02.2027 dla kont sprzed startu płatności (krok 7)
 
-- **Outcome:** Konto założone przed startem płatności dostaje pełny Basic do 31.01.2027 włącznie, a nie tylko na miesiąc; konto założone po starcie płatności — na miesiąc, jak dziś. Karta w `/ustawienia` od pierwszego dnia pokazuje prawdziwą datę.
+- **Outcome:** Konto założone przed startem płatności dostaje pełny Basic do 28.02.2027 włącznie, a nie tylko na miesiąc; konto założone po starcie płatności — na miesiąc, jak dziś. Karta w `/ustawienia` od pierwszego dnia pokazuje prawdziwą datę.
 - **Change ID:** trial-until-launch
 - **PRD refs:** FR-030 (okres próbny); §Business Logic „Druga reguła”
 - **Prerequisites:** S-23 (tabela i wyzwalacz)
@@ -339,7 +339,8 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - ~~Kształt~~ — rozstrzygnięte (`/10x-plan`, 2026-10-18): wyzwalacz liczy `greatest(dzień rejestracji w Warszawie + 1 miesiąc, '2027-01-31')` ze stałą w funkcji; konta `source = 'trial'` założone od wdrożenia `S-23` wyrównuje jeden `update` w tej samej migracji (wybór po `source` i dacie, bez danych osób). **Bez** migracji zdejmującej `greatest` przy starcie płatności: od rejestracji 1.01.2027 „+1 miesiąc” zawsze wypada później, więc stała przestaje działać sama. Przesunięcie terminu to nowa migracja (stała + wiersze `trial` z dotychczasową datą), nie SQL Editor — zastępuje procedurę z punktu niżej.
   - ~~Jeśli płatności się opóźnią, datę przesuwa się dla wszystkich kont `source = 'trial'` z `access_until = '2027-01-31'` — jeden `update` w SQL Editorze. Owner: Janusz. Block: nie.~~ — zastąpione (impl-review F2, 2026-10-18): nowa migracja zmienia stałą i przesuwa każdy wiersz `trial` z datą wcześniejszą niż nowa stała; procedura w CLAUDE.md „Plan state”.
-- **Risk:** Zapas planów: do 31.01.2027 to do czterech miesięcy kalendarzowych po 150 dni-generacji, czyli kilka lat szkolnych na zapas, który `S-27` każe zachować na zawsze. Ochroną jest `S-31`, nie krótsza próba. Słownik bez zmian: karta mówi „Pełny dostęp — do 31 stycznia 2027”, bez „Basic”, „okresu próbnego” i ceny, dopóki `S-22`/`S-25` nie uczynią ich prawdą.
+- **Decision (2026-12-22, Janusz):** płatności opóźnione o miesiąc; stała to teraz `2027-02-28` (migracja `20261222120000_payments_start_march.sql`), `PAYMENTS_START_ON` = `2027-03-01`.
+- **Risk:** Zapas planów: do 28.02.2027 to do pięciu miesięcy kalendarzowych po 150 dni-generacji, czyli kilka lat szkolnych na zapas, który `S-27` każe zachować na zawsze. Ochroną jest `S-31`, nie krótsza próba. Słownik bez zmian: karta mówi „Pełny dostęp — do 28 lutego 2027”, bez „Basic”, „okresu próbnego” i ceny, dopóki `S-22`/`S-25` nie uczynią ich prawdą.
 - **Status:** done
 
 ### S-31: Horyzont planowania
@@ -371,10 +372,10 @@ Foundations below assume these are present and do NOT re-scaffold them.
 | S-22       | founder-price-signup       | Cennik (cena założycielska dla kont sprzed płatności)              | no                    | Bez roli bramy (2026-10-17); rdzeń gotowy, cena dostępu jednorazowego rozstrzygnięta 2026-10-18 (#14) |
 | S-23       | trial-entitlement          | Okres próbny i stan planu konta                                    | no                    | Po `S-21`; testerzy ustawiani ręcznie                                    |
 | S-24       | existing-accounts-gift     | Prezent i uprzedzenie dla kont sprzed płatności                    | no                    | Wchłonięty przez `S-25` (2026-10-28): prezentem jest Basic do 31.01.2027 (`S-30`), uprzedzenie wysyła `S-25` |
-| S-25       | basic-subscription         | Subskrypcja Basic kartą z zarządzaniem i zwrotem                   | no                    | Gwiazda przewodnia; po Kroku 9 i Kroku 11; termin 2027-01-20            |
+| S-25       | basic-subscription         | Subskrypcja Basic kartą z zarządzaniem i zwrotem                   | no                    | Gwiazda przewodnia; po Kroku 9 i Kroku 11; termin 2027-02-20            |
 | S-26       | one-time-access            | Dostęp jednorazowy BLIK-iem albo przelewem                         | no                    | Po Kroku 9 i Kroku 11; cena (#14)                                        |
-| S-27       | free-tier-limit            | Plan darmowy: pięć dni w miesiącu i plany po wygaśnięciu           | no                    | Ostatni — gotowy na 1.02.2027, kiedy konta sprzed płatności bez zakupu przechodzą na plan darmowy |
-| S-30       | trial-until-launch         | Basic do 31.01.2027 dla kont sprzed startu płatności               | yes                   | Mała migracja wyzwalacza; im wcześniej, tym mniej kont do poprawienia ręcznie |
+| S-27       | free-tier-limit            | Plan darmowy: pięć dni w miesiącu i plany po wygaśnięciu           | no                    | Ostatni — gotowy na 1.03.2027, kiedy konta sprzed płatności bez zakupu przechodzą na plan darmowy |
+| S-30       | trial-until-launch         | Basic do 28.02.2027 dla kont sprzed startu płatności               | yes                   | Mała migracja wyzwalacza; im wcześniej, tym mniej kont do poprawienia ręcznie |
 | S-31       | planning-horizon           | Limit horyzontu generowania (do końca następnego miesiąca)         | yes                   | Okno: poprzedni → następny miesiąc, dopełnione do pełnych tygodni        |
 
 ## Open Roadmap Questions
@@ -393,7 +394,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 12. ~~**Zwrot pieniędzy**~~ — **rozstrzygnięte 2026-10-17:** gwarancja 14 dni bez podawania przyczyny, nowy FR-039 w PRD v3. Owner: —. Block: nie.
 13. **Generator nie dostarcza tekstów, od których zależy aktywność** (piosenki, wierszyki) — przechodzi do `M-04` jako pierwsza funkcja Pro (`monetization.md` §Decyzje #6). Owner: Janusz. Block: nie.
 14. ~~**Cena dostępu jednorazowego**~~ (FR-033) — **rozstrzygnięte 2026-10-18 (Janusz):** tyle samo co subskrypcja — 19,99 zł za miesiąc, 159 zł za rok szkolny; cena założycielska go nie obejmuje (FR-035). Owner: —. Block: nie.
-15. **Termin 2027-01-20 przy zależności zewnętrznej** — JDG, konto Stripe z BLIK-iem i Przelewy24, narzędzie do faktur i konsultacja z księgowym (Krok 11) muszą być gotowe przed `S-25`/`S-26`, a przegląd regulaminu przez prawnika i jego przepisanie pod płatności — przed ich wydaniem. Owner: Janusz. Block: `S-25`, `S-26`.
+15. **Termin 2027-02-20 (do 2026-12-22: 2027-01-20) przy zależności zewnętrznej** — JDG, konto Stripe z BLIK-iem i Przelewy24, narzędzie do faktur i konsultacja z księgowym (Krok 11) muszą być gotowe przed `S-25`/`S-26`, a przegląd regulaminu przez prawnika i jego przepisanie pod płatności — przed ich wydaniem. Owner: Janusz. Block: `S-25`, `S-26`.
 
 ## Parked
 

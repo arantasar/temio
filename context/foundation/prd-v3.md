@@ -11,7 +11,7 @@ target_scale:
   data_volume: small
 timeline_budget:
   delivery_weeks: null       # świadomie bez bramki czasowej — patrz ## Open Questions #9
-  hard_deadline: 2027-01-20  # płatności na produkcji przed końcem prezentu testerów (31.01.2027) — aktualizacja 2026-10-17
+  hard_deadline: 2027-02-20  # płatności na produkcji przed końcem dostępu kont sprzed płatności (28.02.2027) — przesunięte 2026-12-22, wcześniej 2027-01-20
   after_hours_only: true
 ---
 
@@ -364,7 +364,8 @@ generowania (Guardrail 2; reguła z `lessons.md`). Bramka zawieszona z powodu ko
 w tym kamieniu.
 
 **Ramy (ustalenie 2026-10-01, aktualizacja 2026-10-17):** produkt pozostaje aplikacją webową; skala
-mała, bez zmian; praca po godzinach. **Termin: płatności na produkcji do 2027-01-20** — tak, żeby
+mała, bez zmian; praca po godzinach. **Termin: płatności na produkcji do 2027-02-20** (przesunięty
+2026-12-22 z 2027-01-20; dostęp kont sprzed płatności do 28.02.2027, start 1.03.2027) — pierwotnie tak, żeby
 testerzy mogli zapłacić w oknie planowania lutego, przed końcem prezentu 31.01.2027. Ograniczenia istniejącego systemu obowiązują dalej:
 każde scalenie zmian jest od razu wydaniem na produkcję, bez kroku zatwierdzenia, a automatyczne
 kontrole jakości są doradcze — nie mogą zatrzymać wydania.
