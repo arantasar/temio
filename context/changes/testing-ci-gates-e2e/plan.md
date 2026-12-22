@@ -519,5 +519,5 @@ Brak migracji bazy. Wycofanie ochrony: `DELETE /repos/{owner}/{repo}/branches/ma
 #### Manual
 
 - [x] 5.6 Właściciel widzi zablokowany merge przy czerwonym `e2e`
-- [ ] 5.7 Po merge'u generowanie na produkcji działa
-- [ ] 5.8 Pierwszy commit `chore`/`docs` przechodzi zgodnie z ustaleniem
+- [x] 5.7 Po merge'u generowanie na produkcji działa
+- [x] 5.8 Pierwszy commit `chore`/`docs` przechodzi zgodnie z ustaleniem

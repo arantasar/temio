@@ -9,9 +9,10 @@
 - **Start płatności przesunięty o miesiąc (2026-12-22, Janusz):** konta sprzed płatności mają pełny
   dostęp do **28.02.2027**, płatności ruszają **1.03.2027**, a na produkcji mają być do
   **2027-02-20**. Daty 31.01, 1.02 i 2027-01-20 w starszych wpisach poniżej to historia.
-- Z `M-03` zostały `S-25`, `S-26` i `S-27`. Blokują je Krok 9 (e2e w CI —
-  PR #2 w `arantasar/temio`, ochrona `master` włączona 2026-12-22, zostaje merge) i Krok 11
-  (formalności).
+- Z `M-03` zostały `S-25`, `S-26` i `S-27`. Krok 9 (e2e w CI) jest
+  zamknięty 2026-12-22 (PR #2 w `arantasar/temio`, ochrona `master` włączona), więc blokuje je już
+  tylko Krok 11 (formalności). Przed `S-25` trzeba też usunąć trasy `*.test` z produkcji (§Otwarte
+  ogony po Kroku 6).
 
 ## Stan (2026-10-17)
 
@@ -52,7 +53,7 @@
 - **Monetyzacja ma decyzje** (2026-09-29, uzupełnione 2026-10-17): Free + Basic 19,99 zł teraz,
   Pro 39,99 zł później zaczynając od materiałów, B2C, JDG; testerzy, pełny Stripe, zwrot 14 dni.
   Pełny zapis: `monetization.md` §Decyzje.
-- `test-plan.md` §3: fazy 1–3 `complete`, faza 4 (Krok 9) `implementing`. Od 2026-12-22 `ci`, `db`,
+- `test-plan.md` §3: fazy 1–3 `complete`, faza 4 (Krok 9) `complete`. Od 2026-12-22 `ci`, `db`,
   `e2e` i `content-safety-gate` są wymaganymi checkami na `master`.
 - Otwarte pytania roadmapy: #5 limit regeneracji (właściciel: `S-21`), #9 generator bez tekstów
   piosenek i wierszyków (`M-04`); #3 (dług PRD za `S-04`, `S-05`, `S-08`) zostaje otwarte z wyboru.
@@ -88,7 +89,7 @@ tabela, nie numer**.
 | 2 | ✅ Krok 6 | Faza 3 test-planu (ochrona zapisu i własności) — zaimplementowana 2026-09-30, PR #39 | test-plan |
 | 3 | ✅ Krok 12 | PRD v3 i roadmapa kamienia `M-03` „Gotowi do sprzedaży" — zamknięty 2026-10-01 | shape → prd → roadmap |
 | 4 | **Krok 13** | Slice'y `M-03` bez pieniędzy: ~~reset hasła~~ ✅, ~~FAQ i kontakt~~ ✅, ~~zmiana hasła~~ ✅, ~~usunięcie konta~~ ✅, strony prawne (blokada zewnętrzna), limity (blokada zewnętrzna) | slice'y |
-| 5 | Krok 9 | Faza 4 test-planu: e2e w CI **przed** pierwszym slice'em płatności | test-plan |
+| 5 | ✅ Krok 9 | Faza 4 test-planu: e2e w CI **przed** pierwszym slice'em płatności — zamknięty 2026-12-22, PR #2 | test-plan |
 | 6 | **Krok 14** | Slice'y `M-03` z pieniędzmi (`S-23`…`S-27`, bez warunku od 2026-10-17): stan planu, Stripe, cennik, plan darmowy; ~~odwieszenie bramki~~ ✅ 2026-10-03 (`F-02`); **termin 2027-02-20** | slice'y + wydanie |
 | 7 | **Krok 15** | Kamień `M-04` „Lepsza treść": kalendarz świąt, rodzaje aktywności, materiały → start Pro | shape → prd → roadmap |
 
@@ -306,7 +307,7 @@ aktywności trafiły do Basic, a jedyną funkcją za płotem Pro na start są ma
 (Free + Basic) nie czeka na `M-04`. Powrót do `infrastructure.md` dotyczy kosztów stałych
 (Supabase Pro dla backupów) — do rozstrzygnięcia w Kroku 12.
 
-### Krok 9 — faza 4 test-planu (bramki CI + e2e)
+### ✅ Krok 9 — faza 4 test-planu (bramki CI + e2e) — ZROBIONE 2026-12-22
 
 ```
 /10x-test-plan
@@ -314,9 +315,9 @@ aktywności trafiły do Basic, a jedyną funkcją za płotem Pro na start są ma
 
 Na końcu, gdy ścieżki krytyczne są już stabilne.
 
-**Stan 2026-12-22:** fazy 1–4 zmiany `testing-ci-gates-e2e` zrobione, ochrona `master` włączona
+**Stan 2026-12-22:** wszystkie fazy zmiany `testing-ci-gates-e2e` zrobione, ochrona `master` włączona
 (`test-plan.md` §5). Zestaw e2e stoi w CI z atrapą dostawcy LLM, obejmuje ścieżkę krytyczną
-z generowaniem, a pierwszy zimny przebieg jest stabilny (`test-plan.md` §6.7). Zostaje merge PR #2.
+z generowaniem, a pierwszy zimny przebieg jest stabilny (`test-plan.md` §6.7). PR #2 zmergowany.
 
 **Przesunięty przed Krok 14 (2026-09-29).** Warunek wejścia pierwszego slice'a płatności.
 Rozszerzenie mapy ryzyk o płatności przechodzi do `S-25` (`/10x-plan`, przed pierwszą fazą kodu): webhook przyznający dostęp cudzemu kontu, limit
