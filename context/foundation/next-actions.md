@@ -11,8 +11,15 @@
   **2027-02-20**. Daty 31.01, 1.02 i 2027-01-20 w starszych wpisach poniżej to historia.
 - Z `M-03` zostały `S-25`, `S-26` i `S-27`. Krok 9 (e2e w CI) jest
   zamknięty 2026-12-22 (PR #2 w `arantasar/temio`, ochrona `master` włączona), więc blokuje je już
-  tylko Krok 11 (formalności). Przed `S-25` trzeba też usunąć trasy `*.test` z produkcji (§Otwarte
-  ogony po Kroku 6).
+  tylko Krok 11 (formalności). Zmiana
+  `testing-ci-gates-e2e` jest w archiwum.
+- **Następny krok (2026-12-22, Janusz): nowa gałąź i przeniesienie plików testów poza `src/pages`.**
+  Dziś 20 plików `*.test.ts` jest publicznymi trasami na produkcji: 2026-12-22 `/api/contact.test`
+  i `/api/contact.db.test` nadal odpowiadały 500, a nieistniejąca trasa 404. Start:
+  `git checkout -b fix/test-routes-in-production`. Vitest zbiera testy z całego `src/**`, więc
+  sprawdzić trzeba głównie importy względne i ścieżki w dokumentach. Gotowe, gdy oba adresy dają
+  404, a liczba testów w `npm test` i `npm run test:db:api` się nie zmienia. Warunek przed `S-25`;
+  tło: §Otwarte ogony po Kroku 6.
 
 ## Stan (2026-10-17)
 
