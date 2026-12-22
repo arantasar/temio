@@ -28,12 +28,10 @@ jobs:
   # (`npm run test:db`) and routes called against a real local stack with two
   # signed-in teachers (`npm run test:db:api`, §6.3).
   #
-  # Advisory, like `content-safety-gate` below - branch protection is not
-  # available on this plan, so a red `db` cannot stop a merge; a human reading
-  # the check is its only enforcement. A separate job rather than steps in `ci`:
-  # it needs Docker and the local stack but no repository secrets and no build,
-  # and a red database suite should carry its own badge instead of hiding
-  # behind a red lint.
+  # A required check: branch protection on `master` blocks a merge while it is
+  # red (test-plan.md §5). A separate job rather than steps in `ci`: it needs
+  # Docker and the local stack but no repository secrets and no build, and a red
+  # database suite should carry its own badge instead of hiding behind a red lint.
   #
   # The stack comes from `.github/actions/supabase-stack` (Postgres pin, `-x`
   # list, image cache). This is the only job that saves the images: `pg_prove`
@@ -114,12 +112,12 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
-  # Advisory, not blocking — branch protection needs GitHub Pro or a public repo
-  # (`gh api …/branches/master/protection` → 403), so this cannot stop a merge.
-  # Its only enforcement is a human reading the check before clicking merge
-  # (test-plan.md §5). A separate job, not a step in `ci` above: it needs its own
-  # `OPENROUTER_API_KEY` secret and must never run on every push - only when a
-  # prompt, the model allow-list, or the safety machinery itself changes.
+  # A required check: branch protection on `master` blocks a merge while it is
+  # red (test-plan.md §5). A separate job, not a step in `ci` above: it needs its
+  # own `OPENROUTER_API_KEY` secret and must never grade on every push - only when
+  # a prompt, the model allow-list, or the safety machinery itself changes. The
+  # filter skips steps, not the job: a skipped workflow would leave the required
+  # check pending.
   #
   # Path filter: everything that changes what the gate grades or how - prompts
   # and schemas, the model allow-list, the judge and report

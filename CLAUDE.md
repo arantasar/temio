@@ -16,6 +16,10 @@ Exceptions: edits to `context/foundation/*`, and closing out a slice already in 
 
 - `npm run preview` — preview production build
 
+- `npm run test:e2e` — the whole Playwright suite; starts the LLM stub and `dev:e2e` itself (needs `npx supabase start` and `.env.e2e`)
+
+- `npm run dev:e2e` — dev server whose model calls go to a local stub; run by hand it also needs `node tests/e2e/support/llm-stub.mjs` in a second terminal
+
 - `npm run lint` — ESLint with type-checked rules
 
 - `npm run lint:fix` — auto-fix lint issues
@@ -140,13 +144,19 @@ Full server-side rendering `output: "server"` in astro.config.mjs). All pages ar
 
 **Two independent systems watch this repo, and only one of them is in `.github/`.**
 
-1. **GitHub Actions** — `@.github/workflows/ci.yml`, on push to `master` and on PRs against it. Runs `npm ci`, `astro sync`, `npm run lint`, `npm run build`. Requires `SUPABASE_URL` and `SUPABASE_KEY` as repository secrets for the build step. **Does not deploy.**
+1. **GitHub Actions** — `@.github/workflows/ci.yml`, on push to `master` and on PRs against it. **Does not deploy.** Four jobs:
+   - `ci` — `npm ci`, `astro sync`, `npm run lint`, `npm test`, `npm run build` (the build step gets the `SUPABASE_URL` and `SUPABASE_KEY` repository secrets);
+   - `db` — pgTAP and route tests on a local Supabase stack, no repository secrets;
+   - `e2e` — the whole Playwright suite with a stubbed LLM provider, no repository secrets; a test that passes only on retry fails the job;
+   - `content-safety-gate` — PRs only, needs `OPENROUTER_API_KEY`; grades only when a gate-relevant file changed, otherwise green at once.
+
+   **All four are required checks on `master`** (branch protection, 2026-12-22): a red one blocks the merge. An administrator can bypass it (`enforce_admins: false`); bypassing ships red code to production. Renaming a job or adding a `paths:` filter leaves its required check pending forever — change the protection in the same step.
 
 2. **Cloudflare Workers Builds** — connected to the repo through the Cloudflare dashboard, not through a file in this repo. It builds and **deploys the `10x-preschool` worker to `production`** when `master` changes, and posts a `Workers Builds: 10x-preschool` check on PRs. There is no YAML for it here; `wrangler.jsonc` names the worker and carries the redirect `vars` (below), and the build settings live in the dashboard.
 
 **Production is `https://temio.pl`**, served through a Workers Custom Domain (the `temio.pl` zone is in Cloudflare; mail for `kontakt@temio.pl` stays at OVH through DNS-only MX records). `www.temio.pl` redirects to the apex through a Cloudflare Redirect Rule. The old `10x-preschool.janusz-guzowski.workers.dev` host redirects to `temio.pl` in the middleware (`src/lib/canonical-host.ts`), driven by `LEGACY_HOST` / `CANONICAL_ORIGIN` in `wrangler.jsonc` `vars`. Those two are declared `access: "secret"` in `astro.config.mjs` even though they are not secret: Astro inlines `public` server variables at build time, when Workers Builds has no `vars`.
 
-**Merging to `master` ships to production.** Nothing else has to be run, and there is no approval step between the merge and the live worker. Reading `ci.yml` alone gives the opposite impression — it has no deploy step — which is exactly the trap: the deploy lives outside the repo. Treat a `master` merge as a release, not as an integration.
+**Merging to `master` ships to production.** Nothing else has to be run, and there is no approval step between the merge and the live worker — the required checks are the last gate. Reading `ci.yml` alone gives the opposite impression — it has no deploy step — which is exactly the trap: the deploy lives outside the repo. Treat a `master` merge as a release, not as an integration.
 
 ## E2E tests
 

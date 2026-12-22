@@ -460,8 +460,8 @@ Brak migracji bazy. Wycofanie ochrony: `DELETE /repos/{owner}/{repo}/branches/ma
 
 #### Manual
 
-- [ ] 1.5 Czas `db` przy trafieniu zapisany i akceptowalny
-- [ ] 1.6 Ewentualne błędy obrazów z `pg_prove` obejrzane w logu
+- [x] 1.5 Czas `db` przy trafieniu zapisany i akceptowalny
+- [x] 1.6 Ewentualne błędy obrazów z `pg_prove` obejrzane w logu
 
 ### Phase 2: Atrapa dostawcy i serwer e2e
 
@@ -489,7 +489,7 @@ Brak migracji bazy. Wycofanie ochrony: `DELETE /repos/{owner}/{repo}/branches/ma
 
 #### Manual
 
-- [ ] 3.5 Trace specu ścieżki krytycznej obejrzany
+- [x] 3.5 Trace specu ścieżki krytycznej obejrzany
 
 ### Phase 4: Job `e2e` w CI
 
@@ -503,18 +503,18 @@ Brak migracji bazy. Wycofanie ochrony: `DELETE /repos/{owner}/{repo}/branches/ma
 
 #### Manual
 
-- [ ] 4.6 Czas joba zapisany w §6.7 i akceptowalny
+- [x] 4.6 Czas joba zapisany w §6.7 i akceptowalny
 - [ ] 4.7 Raport HTML z artefaktu otwiera się z trace'em
 
 ### Phase 5: Egzekwowanie i dokumentacja
 
 #### Automated
 
-- [ ] 5.1 Ochrona zwraca cztery wymagane checki
-- [ ] 5.2 Tymczasowy czerwony PR ma `BLOCKED`
+- [x] 5.1 Ochrona zwraca cztery wymagane checki
+- [x] 5.2 Tymczasowy czerwony PR ma `BLOCKED`
 - [ ] 5.3 Ten sam PR po naprawie ma `CLEAN`
-- [ ] 5.4 Akapit o `403` w test-planie zaktualizowany
-- [ ] 5.5 `npm run lint`, `npm test`, `npm run build` przechodzą
+- [x] 5.4 Akapit o `403` w test-planie zaktualizowany
+- [x] 5.5 `npm run lint`, `npm test`, `npm run build` przechodzą
 
 #### Manual
 
