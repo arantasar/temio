@@ -13,14 +13,10 @@
   zamknięty 2026-12-22 (PR #2 w `arantasar/temio`, ochrona `master` włączona), więc blokuje je już
   tylko Krok 11 (formalności). Zmiana
   `testing-ci-gates-e2e` jest w archiwum.
-- **Następny krok (2026-12-22, Janusz): nowa gałąź i przeniesienie plików testów poza `src/pages`.**
-  Dziś 20 plików `*.test.ts` jest publicznymi trasami na produkcji: 2026-12-22 `/api/contact.test`
-  i `/api/contact.db.test` nadal odpowiadały 500, a nieistniejąca trasa 404. Start:
-  `git checkout -b fix/test-routes-in-production`. Vitest zbiera testy z całego `src/**`, więc
-  sprawdzić trzeba głównie importy względne i ścieżki w dokumentach. Gotowe, gdy oba adresy dają
-  404, a liczba testów w `npm test` i `npm run test:db:api` się nie zmienia. Warunek przed `S-25`;
-  tło: §Otwarte ogony po Kroku 6.
-- **Potem aktualizacje zależności, oba kroki przed `S-25`** (alerty Dependabota włączone 2026-12-22;
+- ✅ **Testy tras poza `src/pages` — ZROBIONE 2026-12-23** (PR #4 w `arantasar/temio`). 20 plików leży
+  w `src/tests/api`, a `src/tests/pages-hold-only-routes.test.ts` pilnuje, żeby nie wróciły. Po
+  wdrożeniu `/api/contact.test` i `/api/contact.db.test` na `temio.pl` dają 404 (wcześniej 500).
+- **Następny krok: aktualizacje zależności, oba kroki przed `S-25`** (alerty Dependabota włączone 2026-12-22;
   lista w zakładce Security repozytorium):
   1. **Najnowsze Astro 6** (dziś 6.3.1) i podbicie pozostałych zależności bez zmian łamiących.
      Osobna gałąź. Gotowe, gdy wymagane checki są zielone, a lista alertów przejrzana na nowo.
@@ -596,7 +592,7 @@ Nie blokują żadnego kroku. Wyszły z researchu, z rytuału mutacji fazy 3 test
 | **`DELETE … .maybeSingle()` nie jest obroną w głąb za RLS.** Zmierzone 2026-09-30 z poluzowanymi politykami select + delete: kasowanie po dacie trafia w wiersze **obu** kont, PostgREST odpowiada 406 `PGRST116` — i **nic nie wycofuje**, oba wiersze znikają. Magazyn mapuje `PGRST116` na `not_found`, więc nauczyciel czyta „Ten dzień nie ma planu do usunięcia." po skasowaniu cudzego dnia. Dziś bezpieczne, bo RLS stoi i `index.db.test.ts` go pilnuje; jedyną linią jest jednak RLS. Pomiar: komentarz w `src/tests/api/day-plan/index.db.test.ts` | **Pierwsza zmiana dotykająca `deleteDayPlan`, najpóźniej `S-25`** (Krok 9 tego nie objął). Kandydaci: RPC kasujący `where user_id = auth.uid() and plan_date = …` z `get diagnostics` i `raise` przy ≠ 1 wierszu, albo kasowanie po `id` odczytanym wcześniej przez RLS. Nie filtr `user_id` w kodzie aplikacji — `day-plan-store.ts` zabrania go świadomie |
 | **Limit pobrań `public.ecr.aws`** (`toomanyrequests: Data limit exceeded`). Od Kroku 9 obrazy idą z cache Actions, ale GitHub usuwa wpis po 7 dniach bez użycia, a wpis z PR-a nie działa na innym PR-ze, dopóki `master` nie ma własnego. `db` i `e2e` są wymagane, więc taka czerwień blokuje merge | **Janusz:** czerwień z `toomanyrequests` to ponowienie joba, nie regresja. Ponowna ocena (ponawianie `supabase start` z odstępem albo własne lustro obrazów) przy trzecim takim przebiegu po 2026-12-22 |
 | **Przypięta wersja Postgresa w jobie `db` (`17.6.1.127`) podbija się ręcznie.** Krok w `.github/workflows/ci.yml` pisze `supabase/.temp/postgres-version` (wewnętrzny plik CLI), bo bez niego CI dostaje domyślny obraz CLI, na którym serwer padał. Po aktualizacji projektu na produkcji CI po cichu testuje starszy Postgres | **Ten, kto podbija Postgresa projektu w dashboardzie Supabase** — w tej samej zmianie podbija wartość w `ci.yml` (porównać z `supabase/.temp/postgres-version` po `npx supabase link`). Przegląd przy każdej aktualizacji `supabase` CLI w `package.json` |
-| **Pliki `src/pages/**/*.test.ts` są trasami na produkcji.** Astro routuje je jak strony, więc 20 plików trafia do paczki Workera razem z vitestem. Sprawdzone 2026-10-31: `/api/contact.test` i `/api/contact.db.test` na `temio.pl` odpowiadają 500, a nieistniejąca trasa 404. Sekrety e2e nie jadą w paczce, ale każdy może wywołać te trasy. Stan sprzed `testing-ci-gates-e2e`; znalezione w jego przeglądzie (F1). Przyczyna 500 nie została ustalona | **Osobna zmiana zaraz po merge'u `testing-ci-gates-e2e`, najpóźniej przed `S-25`.** Kandydat: wyprowadzić testy tras poza `src/pages` i poprawić konfigurację Vitesta. Weryfikacja: `curl -I` tych dwóch adresów daje 404 |
+| ✅ **ZROBIONE 2026-12-23 (PR #4): pliki `src/pages/**/*.test.ts` były trasami na produkcji.** Opis sprzed naprawy: Astro routuje je jak strony, więc 20 plików trafia do paczki Workera razem z vitestem. Sprawdzone 2026-10-31: `/api/contact.test` i `/api/contact.db.test` na `temio.pl` odpowiadają 500, a nieistniejąca trasa 404. Sekrety e2e nie jadą w paczce, ale każdy może wywołać te trasy. Stan sprzed `testing-ci-gates-e2e`; znalezione w jego przeglądzie (F1). Przyczyna 500 nie została ustalona | **Osobna zmiana zaraz po merge'u `testing-ci-gates-e2e`, najpóźniej przed `S-25`.** Kandydat: wyprowadzić testy tras poza `src/pages` i poprawić konfigurację Vitesta. Weryfikacja: `curl -I` tych dwóch adresów daje 404 |
 
 ## Pułapki — pięć rzeczy, o które łatwo się potknąć
 
