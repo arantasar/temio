@@ -250,20 +250,20 @@ Brak migracji bazy i zmian w sekretach. Po pobraniu zmiany każdy lokalny klon w
 
 #### Automated
 
-- [x] 1.1 Gałąź to `chore/astro-7`
-- [x] 1.2 `npm ls` pokazuje Astro 7.5.x, adapter 14.4.x, React 7.1.x i wyłącznie Vite 8
-- [x] 1.3 Lint, testy jednostkowe i build przechodzą
-- [x] 1.4 Nowe asercje są czerwone bez `compressHTML: true` i zielone z nim
+- [x] 1.1 Gałąź to `chore/astro-7` — f59ef8f
+- [x] 1.2 `npm ls` pokazuje Astro 7.5.x, adapter 14.4.x, React 7.1.x i wyłącznie Vite 8 — f59ef8f
+- [x] 1.3 Lint, testy jednostkowe i build przechodzą — f59ef8f
+- [x] 1.4 Nowe asercje są czerwone bez `compressHTML: true` i zielone z nim — f59ef8f
 
 ### Phase 2: Sprawdzenie buildu produkcyjnego
 
 #### Automated
 
-- [ ] 2.1 Tabela `checkOrigin` zgadza się w pięciu wierszach
-- [ ] 2.2 Pięć wariantów adresu `/plan/month` bez sesji przekierowuje na logowanie
-- [ ] 2.3 `wrangler deploy --dry-run` pokazuje te same sześć wiązań
-- [ ] 2.4 `test:db` i `test:db:api` przechodzą
-- [ ] 2.5 Pełny zestaw e2e przechodzi na pustej pamięci Vite, bez ponowień
+- [x] 2.1 Tabela `checkOrigin` zgadza się w pięciu wierszach
+- [x] 2.2 Pięć wariantów adresu `/plan/month` bez sesji przekierowuje na logowanie
+- [x] 2.3 `wrangler deploy --dry-run` pokazuje te same sześć wiązań
+- [x] 2.4 `test:db` i `test:db:api` przechodzą
+- [x] 2.5 Pełny zestaw e2e przechodzi na pustej pamięci Vite, bez ponowień
 
 #### Manual
 
