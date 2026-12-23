@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { activityRow, planRow, supabaseStub } from "@/lib/services/__fixtures__/supabase";
 import { workingDaysOfMonth } from "@/lib/day-plan-dates";
 
-import { GET } from "./month";
+import { GET } from "@/pages/api/day-plan/month";
 
 // Same shape as `week/day.test.ts`: the route's `GET` is called directly, the
 // only substitution is `context.locals`, and nothing under `src/lib/` is mocked -

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ACCOUNT_DELETED_COOKIE } from "@/lib/account-settings";
 
-import { POST } from "./delete-account";
+import { POST } from "@/pages/api/auth/delete-account";
 
 // Same harness as `change-password.test.ts`, with `rpc` added to the mock
 // client: the exported `POST` runs without an HTTP server, with

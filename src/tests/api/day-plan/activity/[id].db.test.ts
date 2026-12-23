@@ -11,7 +11,7 @@ import {
   type Teacher,
 } from "@/lib/services/__fixtures__/supabase-local";
 
-import { PATCH } from "./[id]";
+import { PATCH } from "@/pages/api/day-plan/activity/[id]";
 
 // Route + real client (test plan §6.3), risk #4. `[id].test.ts` pins that an
 // invisible proposal is answered 404 before any write; this pins that teacher

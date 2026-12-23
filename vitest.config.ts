@@ -12,7 +12,8 @@ export default getViteConfig(
       // Astro 6 dropped component rendering in client-like environments; every
       // test in this suite exercises server code or pure functions.
       environment: "node",
-      // Tests are co-located next to the module they cover.
+      // Tests are co-located next to the module they cover, except route tests:
+      // those live in `src/tests/`, because Astro serves every file in `src/pages`.
       include: ["src/**/*.test.ts"],
       // The content-safety gate tier (`vitest.gate.config.ts`) needs a real
       // `OPENROUTER_API_KEY` and runs in CI only when prompts/models change - it

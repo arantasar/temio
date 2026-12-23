@@ -26,7 +26,7 @@ vi.mock("astro:env/server", () => ({
   },
 }));
 
-const { CONTACT_BODY_MAX_BYTES, POST } = await import("./contact");
+const { CONTACT_BODY_MAX_BYTES, POST } = await import("@/pages/api/contact");
 
 const valid = {
   name: "Ola",

@@ -29,7 +29,7 @@ vi.mock("astro:env/server", () => ({
   CANONICAL_ORIGIN: undefined,
 }));
 
-const { POST } = await import("./contact");
+const { POST } = await import("@/pages/api/contact");
 
 let teacher: Teacher;
 let created: string[] = [];

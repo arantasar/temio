@@ -34,7 +34,7 @@ vi.mock("astro:env/server", () => ({
   FAIR_USE_MODE: undefined,
 }));
 
-const { POST } = await import("./refine");
+const { POST } = await import("@/pages/api/day-plan/refine");
 
 const USER = { id: "22222222-2222-4222-8222-222222222222" };
 const DRAFT = {

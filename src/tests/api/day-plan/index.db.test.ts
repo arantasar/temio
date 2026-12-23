@@ -12,7 +12,7 @@ import {
   type Teacher,
 } from "@/lib/services/__fixtures__/supabase-local";
 
-import { DELETE, GET } from "./index";
+import { DELETE, GET } from "@/pages/api/day-plan/index";
 
 // Route + real client (test plan §6.3), risks #4 and #7. This route is
 // addressed by date, so it cannot name another teacher's row at all: date plus
