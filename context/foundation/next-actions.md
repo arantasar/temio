@@ -16,10 +16,13 @@
 - ✅ **Testy tras poza `src/pages` — ZROBIONE 2026-12-23** (PR #4 w `arantasar/temio`). 20 plików leży
   w `src/tests/api`, a `src/tests/pages-hold-only-routes.test.ts` pilnuje, żeby nie wróciły. Po
   wdrożeniu `/api/contact.test` i `/api/contact.db.test` na `temio.pl` dają 404 (wcześniej 500).
-- **Następny krok: aktualizacje zależności, oba kroki przed `S-25`** (alerty Dependabota włączone 2026-12-22;
-  lista w zakładce Security repozytorium):
-  1. **Najnowsze Astro 6** (dziś 6.3.1) i podbicie pozostałych zależności bez zmian łamiących.
-     Osobna gałąź. Gotowe, gdy wymagane checki są zielone, a lista alertów przejrzana na nowo.
+- **Aktualizacje zależności, oba kroki przed `S-25`** (alerty Dependabota włączone 2026-12-22;
+  lista w zakładce Security repozytorium). **Następny krok: punkt 2.**
+  1. ✅ **Najnowsze Astro 6 — ZROBIONE 2026-12-23** (PR #5 w `arantasar/temio`): Astro 6.4.8, adapter
+     13.7.0, reszta pakietów w swoich zakresach. `.nvmrc` poszedł na 22.24.0, bo nowy wrangler nie
+     startuje na 22.14. Generowanie na `temio.pl` sprawdzone po wdrożeniu. Zostało 21 otwartych
+     alertów, wszystkie w `astro` i jego zależnościach (`sharp`, `domutils`, `css-what`, `esbuild`);
+     alerty samego `astro` zamyka dopiero wersja ≥ 7.4.7, w tym jeden krytyczny (obrazy AVIF).
   2. **Astro 7 z nowym adapterem `@astrojs/cloudflare`** jako osobna zmiana przez `/10x-new`, bo
      to duża aktualizacja, a część poprawek jest dopiero w wersji 7. Zacząć od przewodnika migracji;
      sprawdzić `vite` w `overrides`, `astro.config.e2e.mjs` i generowanie na produkcji po merge'u.
