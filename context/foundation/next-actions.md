@@ -16,17 +16,17 @@
 - ✅ **Testy tras poza `src/pages` — ZROBIONE 2026-12-23** (PR #4 w `arantasar/temio`). 20 plików leży
   w `src/tests/api`, a `src/tests/pages-hold-only-routes.test.ts` pilnuje, żeby nie wróciły. Po
   wdrożeniu `/api/contact.test` i `/api/contact.db.test` na `temio.pl` dają 404 (wcześniej 500).
-- **Aktualizacje zależności, oba kroki przed `S-25`** (alerty Dependabota włączone 2026-12-22;
-  lista w zakładce Security repozytorium). **Następny krok: punkt 2.**
+- **Aktualizacje zależności, punkty 1 i 2 przed `S-25`** (alerty Dependabota włączone 2026-12-22;
+  lista w zakładce Security repozytorium). Punkty 1 i 2 zrobione, punkt 3 czeka na `S-25`.
   1. ✅ **Najnowsze Astro 6 — ZROBIONE 2026-12-23** (PR #5 w `arantasar/temio`): Astro 6.4.8, adapter
      13.7.0, reszta pakietów w swoich zakresach. `.nvmrc` poszedł na 22.24.0, bo nowy wrangler nie
      startuje na 22.14. Generowanie na `temio.pl` sprawdzone po wdrożeniu. Zostało 21 otwartych
      alertów, wszystkie w `astro` i jego zależnościach (`sharp`, `domutils`, `css-what`, `esbuild`);
      alerty samego `astro` zamyka dopiero wersja ≥ 7.4.7, w tym jeden krytyczny (obrazy AVIF).
-  2. **Astro 7 z nowym adapterem `@astrojs/cloudflare`** jako osobna zmiana przez `/10x-new`, bo
-     to duża aktualizacja, a część poprawek jest dopiero w wersji 7. Zacząć od przewodnika migracji;
-     sprawdzić `vite` w `overrides`, `astro.config.e2e.mjs` i generowanie na produkcji po merge'u.
-     W toku: `astro-7-migration`, gałąź `chore/astro-7` (Astro 7.5.3, adapter 14.4.11).
+  2. ✅ **Astro 7 — ZROBIONE 2026-12-23** (PR #6 w `arantasar/temio`, `astro-7-migration`): Astro
+     7.5.3, adapter 14.4.11, Vite 8. Po wdrożeniu nie ma otwartych alertów `astro` ani `sharp`.
+     Zostało 10: `domutils` (6) i `css-what` (3), które ciągnie `svgo`, zależność Astro, oraz
+     `esbuild` (1, niski). Kontrole ręczne na produkcji: `plan.md` zmiany, punkty 3.5 i 3.6.
   3. **Adapter `@astrojs/cloudflare` 15** jako osobna zmiana **po `S-25`**: `cf` zamiast `wrangler`,
      `cloudflare.config.ts` zamiast `wrangler.jsonc` i nowe polecenia wdrożenia w panelu Workers
      Builds. Wcześniej tylko wtedy, gdy poprawka bezpieczeństwa wyjdzie wyłącznie dla wersji 15.

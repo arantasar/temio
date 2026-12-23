@@ -274,9 +274,9 @@ Brak migracji bazy i zmian w sekretach. Po pobraniu zmiany każdy lokalny klon w
 
 #### Automated
 
-- [ ] 3.1 Cztery wymagane checki i `Workers Builds` są zielone na PR-ze
-- [ ] 3.2 Po wdrożeniu `/cennik` na `temio.pl` ma tekst ze spacją
-- [ ] 3.3 Po wdrożeniu nie ma otwartych alertów dla `astro` ani `sharp`
+- [x] 3.1 Cztery wymagane checki i `Workers Builds` są zielone na PR-ze — 7ecb67f
+- [x] 3.2 Po wdrożeniu `/cennik` na `temio.pl` ma tekst ze spacją
+- [x] 3.3 Po wdrożeniu nie ma otwartych alertów dla `astro` ani `sharp`
 
 #### Manual
 
