@@ -11,7 +11,7 @@ import {
   type Teacher,
 } from "@/lib/services/__fixtures__/supabase-local";
 
-import { POST } from "./save";
+import { POST } from "@/pages/api/day-plan/week/save";
 
 // Route + real client (test plan §6.3), risks #3 and #4 together. Teacher a
 // has an accepted day; teacher b writes a week over that date with no consent.

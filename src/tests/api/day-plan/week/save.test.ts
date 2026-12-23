@@ -14,7 +14,7 @@ import { ACTIVITY_COUNT, DESCRIPTION_MAX, PROMPT_MAX, TITLE_MAX, WEEK_DAYS } fro
 // enforced *before* the store is reached — a 400 that arrives after the write
 // would be a bound in name only.
 
-const { POST } = await import("./save");
+const { POST } = await import("@/pages/api/day-plan/week/save");
 
 const USER = { id: "22222222-2222-4222-8222-222222222222" };
 const DATES = ["2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18"];

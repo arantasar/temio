@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { activityRow, planRow, supabaseStub } from "@/lib/services/__fixtures__/supabase";
 
-import { POST } from "./accept";
+import { POST } from "@/pages/api/day-plan/accept";
 
 // Same shape as `activity/[id].test.ts`: `POST` is an exported function, the
 // only substitution is `context.locals`, and no module from `src/lib/` is

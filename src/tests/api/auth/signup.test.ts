@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TERMS_NOT_ACCEPTED } from "@/lib/auth-error-messages";
 import { TERMS_VERSION } from "@/lib/legal";
 
-import { POST } from "./signup";
+import { POST } from "@/pages/api/auth/signup";
 
 // Same harness as `change-password.test.ts`: the exported `POST` runs without an
 // HTTP server, with the `context.redirect` it calls. Unlike that route, this one

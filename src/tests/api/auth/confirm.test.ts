@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PENDING_TOPIC_COOKIE } from "@/lib/pending-topic";
 import { RESET_EMAIL_COOKIE } from "@/lib/reset-request";
 
-import { POST } from "./confirm";
+import { POST } from "@/pages/api/auth/confirm";
 
 // The route's `POST` is an exported function, so it runs without an HTTP server.
 // The only substitution is `context.locals.supabase` - the same injection point
-// `src/pages/api/day-plan/generate.test.ts` uses - plus the two `context`
+// `src/tests/api/day-plan/generate.test.ts` uses - plus the two `context`
 // methods the route calls, `redirect` and `cookies.delete`.
 
 type VerifyResult = { error: null } | { error: { code?: string; status?: number; message: string } };

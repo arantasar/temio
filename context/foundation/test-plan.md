@@ -210,9 +210,11 @@ faza rolloutu wyląduje; wcześniej czyta się jako „TBD".
 
 ### 6.2 Dodanie testu integracyjnego
 
-- **Lokalizacja**: ko-lokowany obok trasy — `src/pages/api/<obszar>/<trasa>.test.ts`.
+- **Lokalizacja**: `src/tests/api/<obszar>/<trasa>.test.ts`, w układzie folderów
+  trasy. Nie obok niej: Astro robi publiczną trasę z każdego pliku w `src/pages`.
+  Pilnuje tego `src/tests/pages-hold-only-routes.test.ts`.
 - **Nazewnictwo**: `<nazwa-trasy>.test.ts`, jak dla testu jednostkowego.
-- **Test referencyjny**: `src/pages/api/day-plan/generate.test.ts`.
+- **Test referencyjny**: `src/tests/api/day-plan/generate.test.ts`.
 - **Uruchomienie lokalnie**: `npm test` — ten sam runner i ta sama bramka co §6.1.
 - **Jak wywołać trasę**: `POST` jest zwykłą eksportowaną funkcją, więc testuje się
   ją bez serwera HTTP — `POST({ request, locals })` z ręcznie zbudowanym `Request`
@@ -246,11 +248,11 @@ powstał w Fazie 3: trasa wołana jako funkcja, jak w §6.2, ale `locals.supabas
 to **prawdziwy `supabase-js` zalogowany jako konto A albo B** na lokalnym stosie.
 Dowodzi trasy i RLS naraz, bez HTTP, middleware i przeglądarki.
 
-- **Lokalizacja i nazewnictwo**: obok trasy, `<nazwa-trasy>.db.test.ts`
-  (np. `src/pages/api/day-plan/accept.db.test.ts`). Sufiks `.db.test.ts` jest
+- **Lokalizacja i nazewnictwo**: jak w §6.2, `<nazwa-trasy>.db.test.ts`
+  (np. `src/tests/api/day-plan/accept.db.test.ts`). Sufiks `.db.test.ts` jest
   kontraktem: `vitest.config.ts` go wyklucza, `vitest.db.config.ts` bierze
   wyłącznie jego.
-- **Test referencyjny**: `src/pages/api/day-plan/accept.db.test.ts` (trasa
+- **Test referencyjny**: `src/tests/api/day-plan/accept.db.test.ts` (trasa
   adresowana id); dla trasy adresowanej datą `index.db.test.ts`.
 - **Uruchomienie**: `npx supabase start`, potem `npm run test:db:api`. W CI
   job `db` (§5). Konfiguracja: `vitest.db.config.ts` — osobny plik z tego samego

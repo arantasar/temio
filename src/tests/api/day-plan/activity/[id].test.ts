@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { activityRow, planRow, supabaseStub } from "@/lib/services/__fixtures__/supabase";
 import { TITLE_MAX } from "@/lib/day-plan-limits";
 
-import { PATCH } from "./[id]";
+import { PATCH } from "@/pages/api/day-plan/activity/[id]";
 
 // Mirrors `week/day.test.ts`: the route's `PATCH` is an exported function, the
 // only substitution is `context.locals`, and no module from `src/lib/` is

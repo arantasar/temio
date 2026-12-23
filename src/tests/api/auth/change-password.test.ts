@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PASSWORD_CHANGED_COOKIE } from "@/lib/account-settings";
 
-import { POST } from "./change-password";
+import { POST } from "@/pages/api/auth/change-password";
 
 // Same harness as `confirm.test.ts`: the exported `POST` runs without an HTTP
 // server, with `context.locals.supabase` substituted and the two `context`

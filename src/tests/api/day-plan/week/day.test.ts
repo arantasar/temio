@@ -35,7 +35,7 @@ vi.mock("astro:env/server", () => ({
   FAIR_USE_MODE: undefined,
 }));
 
-const { POST } = await import("./day");
+const { POST } = await import("@/pages/api/day-plan/week/day");
 
 const PLAN_DATE = "2026-09-14";
 const USER = { id: "22222222-2222-4222-8222-222222222222" };

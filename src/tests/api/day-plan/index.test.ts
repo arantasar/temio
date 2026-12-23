@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { activityRow, planRow, supabaseStub } from "@/lib/services/__fixtures__/supabase";
 
-import { DELETE, GET } from "./index";
+import { DELETE, GET } from "@/pages/api/day-plan/index";
 
 // Same shape as `activity/[id].test.ts`: the route's methods are exported
 // functions, the only substitution is `context.locals`, and no module from

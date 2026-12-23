@@ -11,7 +11,7 @@ import {
   type Teacher,
 } from "@/lib/services/__fixtures__/supabase-local";
 
-import { POST } from "./accept";
+import { POST } from "@/pages/api/day-plan/accept";
 
 // Route + real client (test plan §6.3), risk #4. `accept.test.ts` pins how the
 // route answers an update that matched nothing; this pins that teacher a's
