@@ -14,7 +14,7 @@ Exceptions: edits to `context/foundation/*`, and closing out a slice already in 
 
 - `npm run build` — production build (SSR via `@astrojs/cloudflare`)
 
-- `npm run preview` — preview production build
+- `npm run preview` — preview production build. Run by an AI agent it goes to the background too; `npx astro preview --ignore-lock` keeps it in the foreground
 
 - `npm run test:e2e` — the whole Playwright suite; starts the LLM stub and `dev:e2e` itself (needs `npx supabase start` and `.env.e2e`)
 
