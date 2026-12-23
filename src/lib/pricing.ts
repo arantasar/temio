@@ -100,9 +100,7 @@ export const BASIC_PLAN: PlanCardData = {
  * strings.
  */
 export type ComparisonCell =
-  | true
-  | null
-  | { strong?: string; text?: string; note?: number; sub?: string; check?: boolean };
+  true | null | { strong?: string; text?: string; note?: number; sub?: string; check?: boolean };
 
 export interface ComparisonRow {
   readonly label: string;

@@ -54,11 +54,7 @@ export type ContactPayload = z.infer<typeof contactPayloadSchema>;
 
 /** What `POST /api/contact` answers with instead of a sentence. */
 export type ContactErrorCode =
-  | "validation_failed"
-  | "bot_check_failed"
-  | "bot_check_unavailable"
-  | "config_missing"
-  | "save_failed";
+  "validation_failed" | "bot_check_failed" | "bot_check_unavailable" | "config_missing" | "save_failed";
 
 const MESSAGES: Record<ContactErrorCode, string> = {
   validation_failed: "Sprawdź pola formularza — coś jest niepełne albo za długie.",
