@@ -1,7 +1,7 @@
 ---
 change_id: astro-7-migration
 title: Astro 7 migration
-status: implemented
+status: impl_reviewed
 created: 2026-12-23
 updated: 2026-12-23
 archived_at: null

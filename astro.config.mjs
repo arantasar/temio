@@ -59,10 +59,11 @@ export default defineConfig({
   // Guarded by `founder-price.spec.ts` and `legal-pages.spec.ts`.
   compressHTML: true,
   // On by default, but the signed-in app's state-changing forms -
-  // the sign-out POST (`AppHeader.astro`, `SettingsLayout.astro`) and the
-  // password change (`/api/auth/change-password`) - have no CSRF token of their
-  // own and rest entirely on this check. Stated explicitly so a future default
-  // change or a `security` edit cannot remove it silently.
+  // the sign-out POST (`AppHeader.astro`, `SettingsLayout.astro`), the password
+  // change (`/api/auth/change-password`) and the account deletion
+  // (`/api/auth/delete-account`) - have no CSRF token of their own and rest
+  // entirely on this check. Stated explicitly so a future default change or a
+  // `security` edit cannot remove it silently.
   // Since Astro 7.3.6 `Sec-Fetch-Site` decides first (`cross-site` is refused
   // even with our own `Origin`), and a request with neither `Origin` nor
   // `Sec-Fetch-Site` passes. That is accepted on purpose: current browsers send
