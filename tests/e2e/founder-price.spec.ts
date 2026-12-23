@@ -34,6 +34,18 @@ test.describe("FR-028 — cennik dla odwiedzającego bez konta", () => {
     await founder.getByRole("link", { name: "Załóż konto" }).click();
     await page.waitForURL("**/auth/signup");
   });
+
+  // `compressHTML: true` w `astro.config.mjs`: domyślne `"jsx"` skleja tekst
+  // sąsiednich elementów. Na ekranie odstęp robi CSS, więc widać to dopiero w
+  // czytniku ekranu, wyszukiwarce i po skopiowaniu.
+  test("FR-028: ceny na kartach planów czytają się ze spacjami, a nie jako sklejony tekst", async ({ page }) => {
+    await page.goto("/cennik");
+
+    const card = (name: string) =>
+      page.getByRole("article").filter({ has: page.getByRole("heading", { name, exact: true }) });
+    await expect(card("Basic")).toContainText("Cena założycielska 119 zł");
+    await expect(card("Darmowy")).toContainText("0 zł na zawsze");
+  });
 });
 
 test.describe("FR-036 — konto ma cenę założycielską", () => {

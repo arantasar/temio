@@ -44,6 +44,14 @@ test.describe("FR-025 — dokumenty prawne są publiczne i podlinkowane", () => 
     });
   }
 
+  // Pilnuje `compressHTML: true` w `astro.config.mjs` (patrz `founder-price.spec.ts`).
+  // Wzorzec zamiast pełnej daty: nowa wersja regulaminu nie ma psuć testu. `\s+`,
+  // bo przy wyrażeniu regularnym Playwright nie normalizuje białych znaków.
+  test("FR-025: data i wersja regulaminu nie sklejają się w jeden tekst", async ({ page }) => {
+    await page.goto("/regulamin");
+    await expect(page.getByRole("main")).toContainText(/\d{4}\s+Wersja:/);
+  });
+
   test("FR-025: stopka strony publicznej prowadzi do obu dokumentów", async ({ page }) => {
     await page.goto("/pomoc");
     const footer = page.getByRole("navigation", { name: "Stopka" });
