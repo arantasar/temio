@@ -9,7 +9,7 @@ import { configDefaults } from "vitest/config";
 export default getViteConfig(
   {
     test: {
-      // Astro 6 dropped component rendering in client-like environments; every
+      // Since Astro 6 components do not render in client-like environments; every
       // test in this suite exercises server code or pure functions.
       environment: "node",
       // Tests are co-located next to the module they cover, except route tests:

@@ -12,7 +12,7 @@ declare namespace App {
      */
     supabase: ReturnType<typeof import("@/lib/supabase").createClient>;
     /**
-     * The Worker's execution context, set by `@astrojs/cloudflare` v13 on every
+     * The Worker's execution context, set by `@astrojs/cloudflare` since v13 on every
      * request (the replacement for `Astro.locals.runtime.ctx`). Only the slice
      * this app uses; absent under Vitest.
      */
@@ -21,7 +21,7 @@ declare namespace App {
 }
 
 /**
- * The Worker's bindings, as `@astrojs/cloudflare` v13 exposes them. Typed loosely
+ * The Worker's bindings, as `@astrojs/cloudflare` has exposed them since v13. Typed loosely
  * on purpose - the project does not generate `wrangler types` - and read in
  * exactly one place, `src/lib/services/email-binding.ts`, which narrows what it
  * needs. Vitest cannot resolve this module; tests mock that file instead.
