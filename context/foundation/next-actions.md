@@ -26,6 +26,11 @@
   2. **Astro 7 z nowym adapterem `@astrojs/cloudflare`** jako osobna zmiana przez `/10x-new`, bo
      to duża aktualizacja, a część poprawek jest dopiero w wersji 7. Zacząć od przewodnika migracji;
      sprawdzić `vite` w `overrides`, `astro.config.e2e.mjs` i generowanie na produkcji po merge'u.
+     W toku: `astro-7-migration`, gałąź `chore/astro-7` (Astro 7.5.3, adapter 14.4.11).
+  3. **Adapter `@astrojs/cloudflare` 15** jako osobna zmiana **po `S-25`**: `cf` zamiast `wrangler`,
+     `cloudflare.config.ts` zamiast `wrangler.jsonc` i nowe polecenia wdrożenia w panelu Workers
+     Builds. Wcześniej tylko wtedy, gdy poprawka bezpieczeństwa wyjdzie wyłącznie dla wersji 15.
+     Szczegóły: `context/changes/astro-7-migration/research.md` §1.
 
 ## Stan (2026-10-17)
 

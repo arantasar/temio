@@ -259,11 +259,11 @@ Brak migracji bazy i zmian w sekretach. Po pobraniu zmiany każdy lokalny klon w
 
 #### Automated
 
-- [x] 2.1 Tabela `checkOrigin` zgadza się w pięciu wierszach
-- [x] 2.2 Pięć wariantów adresu `/plan/month` bez sesji przekierowuje na logowanie
-- [x] 2.3 `wrangler deploy --dry-run` pokazuje te same sześć wiązań
-- [x] 2.4 `test:db` i `test:db:api` przechodzą
-- [x] 2.5 Pełny zestaw e2e przechodzi na pustej pamięci Vite, bez ponowień
+- [x] 2.1 Tabela `checkOrigin` zgadza się w pięciu wierszach — 8c53f61
+- [x] 2.2 Pięć wariantów adresu `/plan/month` bez sesji przekierowuje na logowanie — 8c53f61
+- [x] 2.3 `wrangler deploy --dry-run` pokazuje te same sześć wiązań — 8c53f61
+- [x] 2.4 `test:db` i `test:db:api` przechodzą — 8c53f61
+- [x] 2.5 Pełny zestaw e2e przechodzi na pustej pamięci Vite, bez ponowień — 8c53f61
 
 #### Manual
 

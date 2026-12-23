@@ -10,7 +10,7 @@ Exceptions: edits to `context/foundation/*`, and closing out a slice already in 
 
 ## Commands
 
-- `npm run dev` — start dev server (Cloudflare workerd runtime)
+- `npm run dev` — start dev server (Cloudflare workerd runtime). Run by an AI agent it goes to the background and the command returns at once; stop it with `npx astro dev stop`
 
 - `npm run build` — production build (SSR via `@astrojs/cloudflare`)
 
@@ -30,7 +30,7 @@ Pre-commit hooks: husky + lint-staged runs `eslint --fix` on `*.{ts,tsx,astro}` 
 
 ## Architecture
 
-**Temio** (`temio.pl`) — a preschool lesson planner. **Astro 6 SSR app** with React 19 islands, Tailwind 4, Supabase auth, and shadcn/ui components. Deployed to Cloudflare Workers.
+**Temio** (`temio.pl`) — a preschool lesson planner. **Astro 7 SSR app** with React 19 islands, Tailwind 4, Supabase auth, and shadcn/ui components. Deployed to Cloudflare Workers.
 
 ### Rendering mode
 
@@ -109,6 +109,8 @@ Full server-side rendering `output: "server"` in astro.config.mjs). All pages ar
 - **Path alias**: `@/*` maps to `./src/*` (tsconfig paths).
 
 - **Astro components** for static content/layout; **React components** only for elements that need `useState`, `useReducer`, or direct DOM event handlers (click, input, submit). Use Astro for everything else, including components that only display data passed as props.
+
+- **`compressHTML: true` in `astro.config.mjs` is deliberate**: the Astro 7 default (`"jsx"`) drops line breaks between elements and glues their text together („Cena założycielska119 zł”). Do not remove it; `founder-price.spec.ts` and `legal-pages.spec.ts` fail without it.
 
 - **Tailwind class merging**: use the `cn()` helper from `@/lib/utils` (clsx + tailwind-merge) for conditional/merged class names. Do not concatenate class strings manually.
 
