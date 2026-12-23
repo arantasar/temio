@@ -19,8 +19,7 @@ import { addDays, addMonths, resolveWeekStart, todayIsoDate } from "@/lib/day-pl
  */
 
 export type HorizonRefusal =
-  | { readonly kind: "too_far"; readonly opensOn: string }
-  | { readonly kind: "too_old"; readonly firstAllowed: string };
+  { readonly kind: "too_far"; readonly opensOn: string } | { readonly kind: "too_old"; readonly firstAllowed: string };
 
 export type HorizonScope = "day" | "week";
 

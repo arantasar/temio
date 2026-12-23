@@ -121,7 +121,7 @@ export function weekOutlineSchemaFor(count: number) {
       )
       .length(count)
       .refine((items) => new Set(items.map((item) => item.dzien)).size === count, {
-        message: "each requested day must appear exactly once",
+        error: "each requested day must appear exactly once",
       }),
   });
 }
@@ -190,7 +190,7 @@ function singleLineText(max: number) {
       // Deliberately does not name the offending character or its position. The
       // message is UI copy a teacher reads, not a diagnostic - and a refusal that
       // reports precisely which byte it disliked is a probe oracle.
-      message: "Hasło musi być pojedynczą linią tekstu.",
+      error: "Hasło musi być pojedynczą linią tekstu.",
     });
 }
 
@@ -321,20 +321,20 @@ export const saveWeekPlanRequestSchema = z
       .min(1)
       .max(WEEK_DAYS)
       .refine((days) => new Set(days.map((day) => day.plan_date)).size === days.length, {
-        message: "each plan_date must appear at most once",
+        error: "each plan_date must appear at most once",
       }),
     confirm_accepted: z
       .array(z.object({ plan_date: z.iso.date(), accepted_at: z.iso.datetime({ offset: true }) }))
       .max(WEEK_DAYS)
       .refine((consents) => new Set(consents.map((consent) => consent.plan_date)).size === consents.length, {
-        message: "each consented day must appear at most once",
+        error: "each consented day must appear at most once",
       })
       .default([]),
   })
   .refine(
     (body) => body.confirm_accepted.every((consent) => body.days.some((day) => day.plan_date === consent.plan_date)),
     {
-      message: "every consented day must be one of the days being written",
+      error: "every consented day must be one of the days being written",
       path: ["confirm_accepted"],
     },
   );

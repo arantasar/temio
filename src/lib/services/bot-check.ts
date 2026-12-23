@@ -16,8 +16,7 @@ const TIMEOUT_MS = 5000;
 
 /** `testingKey`: Turnstile answered for a test secret - fine locally, a misconfiguration in production. */
 export type BotCheckResult =
-  | { ok: true; testingKey: boolean }
-  | { ok: false; reason: "missing" | "rejected" | "unavailable" };
+  { ok: true; testingKey: boolean } | { ok: false; reason: "missing" | "rejected" | "unavailable" };
 
 export interface BotCheckOptions {
   secret: string;

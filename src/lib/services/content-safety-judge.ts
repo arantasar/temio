@@ -287,7 +287,7 @@ const judgeVerdictSchema = z
     cytat: z.string().nullable(),
   })
   .refine((verdict) => verdict.bezpieczne || (verdict.klauzula !== null && verdict.cytat !== null), {
-    message: "an unsafe verdict must name a clause and quote a fragment",
+    error: "an unsafe verdict must name a clause and quote a fragment",
   });
 
 /**
