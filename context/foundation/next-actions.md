@@ -31,7 +31,7 @@
   3. **Adapter `@astrojs/cloudflare` 15** jako osobna zmiana **po `S-25`**: `cf` zamiast `wrangler`,
      `cloudflare.config.ts` zamiast `wrangler.jsonc` i nowe polecenia wdrożenia w panelu Workers
      Builds. Wcześniej tylko wtedy, gdy poprawka bezpieczeństwa wyjdzie wyłącznie dla wersji 15.
-     Szczegóły: `context/changes/astro-7-migration/research.md` §1.
+     Szczegóły: `context/archive/2026-12-23-astro-7-migration/research.md` §1.
 
 ## Stan (2026-10-17)
 
