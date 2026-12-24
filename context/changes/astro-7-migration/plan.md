@@ -267,8 +267,8 @@ Brak migracji bazy i zmian w sekretach. Po pobraniu zmiany każdy lokalny klon w
 
 #### Manual
 
-- [ ] 2.6 `/`, `/cennik` i `/regulamin` wyglądają jak na produkcji
-- [ ] 2.7 Ekrany po zalogowaniu wyglądają jak dziś
+- [x] 2.6 `/`, `/cennik` i `/regulamin` wyglądają jak na produkcji — potwierdzone przez Janusza 2026-12-24
+- [x] 2.7 Ekrany po zalogowaniu wyglądają jak dziś — potwierdzone przez Janusza 2026-12-24
 
 ### Phase 3: Dokumenty, wydanie i kontrola produkcji
 
@@ -280,6 +280,6 @@ Brak migracji bazy i zmian w sekretach. Po pobraniu zmiany każdy lokalny klon w
 
 #### Manual
 
-- [ ] 3.4 Podgląd gałęzi otwiera `/`, `/cennik` i stronę logowania
-- [ ] 3.5 Na produkcji działa logowanie, generowanie planu dnia i wylogowanie
-- [ ] 3.6 Wiadomość z `/kontakt` dociera na skrzynkę właściciela
+- [x] 3.4 Podgląd gałęzi otwiera `/`, `/cennik` i stronę logowania — potwierdzone przez Janusza 2026-12-24
+- [x] 3.5 Na produkcji działa logowanie, generowanie planu dnia i wylogowanie — potwierdzone przez Janusza 2026-12-24
+- [x] 3.6 Wiadomość z `/kontakt` dociera na skrzynkę właściciela — potwierdzone przez Janusza 2026-12-24

@@ -26,8 +26,8 @@
   2. ✅ **Astro 7 — ZROBIONE 2026-12-23** (PR #6 w `arantasar/temio`, `astro-7-migration`): Astro
      7.5.3, adapter 14.4.11, Vite 8. Po wdrożeniu nie ma otwartych alertów `astro` ani `sharp`.
      Zostało 10: `domutils` (6) i `css-what` (3), które ciągnie `svgo`, zależność Astro, oraz
-     `esbuild` (1, niski). **Kontrole ręczne wciąż otwarte** (`plan.md` zmiany): 2.6, 2.7, 3.4, 3.5
-     i 3.6. Najważniejsze są 3.5 (prawdziwy model) i 3.6 (mail z `/kontakt`), bo nie ma ich w testach.
+     `esbuild` (1, niski). Kontrole ręczne potwierdzone 2026-12-24, w tym generowanie
+     prawdziwym modelem i mail z `/kontakt` na produkcji.
   3. **Adapter `@astrojs/cloudflare` 15** jako osobna zmiana **po `S-25`**: `cf` zamiast `wrangler`,
      `cloudflare.config.ts` zamiast `wrangler.jsonc` i nowe polecenia wdrożenia w panelu Workers
      Builds. Wcześniej tylko wtedy, gdy poprawka bezpieczeństwa wyjdzie wyłącznie dla wersji 15.

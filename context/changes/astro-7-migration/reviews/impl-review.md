@@ -39,7 +39,7 @@ Re-run on `abdcfa9` during the review:
 - **Location**: context/changes/astro-7-migration/plan.md:270-285, context/foundation/next-actions.md:26
 - **Detail**: 2.6, 2.7, 3.4, 3.5 and 3.6 are unchecked. The plan put 2.6, 2.7 and 3.4 before the merge and said to tick point 2 in next-actions only after the production check. No automated test covers a real model call (3.5) or real mail delivery (3.6) on Astro 7.
 - **Fix**: On `https://temio.pl`, sign in, generate a day plan, sign out and send a `/kontakt` message; look over the public and signed-in screens; then update Progress.
-- **Decision**: PENDING — owner: Janusz. Done in triage: next-actions now lists all five open checks, and `/`, `/cennik`, `/regulamin` and `/auth/signin` answer 200 on both production and the branch preview. That is a status check only, so no manual box was ticked.
+- **Decision**: FIXED — Janusz confirmed on 2026-12-24 that all five manual checks (2.6, 2.7, 3.4, 3.5, 3.6) passed; Progress in the plan and next-actions are updated.
 
 ### F2 — checkOrigin comment omits account deletion
 
